@@ -1,0 +1,202 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getSiteName, getKeyword, getDomain, getSiteURL } from '../lib/site-config';
+
+const siteName = getSiteName();
+const keyword = getKeyword();
+const domain = getDomain();
+const siteURL = getSiteURL();
+
+const title = `All Free Phone Programs - ${siteName}`;
+const description = "Complete guide to all free government phone programs including Lifeline, ACP, and state assistance. Find the best free phone program for your needs.";
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Complete Directory of Free Government Phone Programs Available Today",
+      "description": "Comprehensive overview of all government-sponsored free phone programs, from federal Lifeline to state-specific assistance options.",
+      "author": {
+        "@type": "Organization",
+        "name": "Free Government Phone"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Free Government Phone",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://free-government-phone.net/logo.png"
+        }
+      },
+      "datePublished": "2025-12-12",
+      "dateModified": "2025-12-12",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://free-government-phone.net/programs"
+      }
+    }
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which government phone programs offer unlimited data plans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ACP program provides enhanced data allowances, while Lifeline typically offers basic plans. Some state programs also include unlimited options for qualifying households."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know which free phone program is right for me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Consider your data needs, location, and qualifying assistance programs. Federal programs like Lifeline are available nationwide, while some states offer additional benefits for residents."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I switch between different free phone programs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can typically change providers within the same program, but switching between different government programs may have restrictions. Check with your current provider about transfer options."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do all free phone programs provide smartphones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most modern free phone programs offer smartphones, though basic phones may still be available. The device quality and features vary by provider and program type."
+          }
+        }
+      ]
+    }
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "How to Select the Right Free Government Phone Program",
+      "description": "Step-by-step process to choose the best free phone program based on your needs and eligibility.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Review Your Assistance Status",
+          "text": "Identify which government assistance programs you currently receive, as this determines program eligibility."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Compare Available Options",
+          "text": "Research federal, state, and local programs available in your area to understand benefits and limitations."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Evaluate Service Features",
+          "text": "Consider data allowances, calling minutes, text limits, and device options for each program."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Submit Your Application",
+          "text": "Apply through the chosen program's official application process with required documentation."
+        }
+      ]
+    }
+  </script>
+
+  <nav class="bg-gray-100 py-3">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-center space-x-2 text-sm">
+        <a href="/" class="text-[var(--color-primary)] hover:underline">Home</a>
+        <span class="text-gray-500">></span>
+        <span class="text-gray-700">All Free Phone Programs</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <header class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">Free Government Phone</h1>
+      <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+        Discover every available free phone program and find the perfect match for your household. From nationwide federal programs to specialized state assistance, we'll help you navigate all your options.
+      </p>
+    </header>
+
+    <section class="mb-12">
+      <h2 class="text-3xl font-bold text-gray-900 mb-6">Understanding Federal Phone Assistance Programs</h2>
+      
+      <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+        Getting a Free Government Phone starts with understanding the major federal programs designed to bridge the digital divide. The Lifeline program has been connecting low-income families for decades, offering basic phone service at no cost to eligible households nationwide.
+      </p>
+
+      <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+        Meanwhile, the Affordable Connectivity Program takes digital access further by providing enhanced internet and mobile data benefits. These two programs can often work together, giving qualifying families comprehensive communication support.
+      </p>
+
+      <div class="bg-blue-50 p-6 rounded-xl mb-8">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">Lifeline Program Highlights</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <h4 class="font-semibold text-gray-800 mb-2">Monthly Benefits Include:</h4>
+            <ul class="text-gray-700 space-y-1">
+              <li>• Free basic phone service</li>
+              <li>• Unlimited texting</li>
+              <li>• Basic data allowance</li>
+              <li>• Free or discounted device</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold text-gray-800 mb-2">Qualifying Assistance Programs:</h4>
+            <ul class="text-gray-700 space-y-1">
+              <li>• SNAP/Food Stamps</li>
+              <li>• Medicaid</li>
+              <li>• SSI</li>
+              <li>• Federal Housing Assistance</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-3xl font-bold text-gray-900 mb-6">State-Level Phone Assistance Options</h2>
+      
+      <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+        Beyond federal programs, many states have developed their own assistance initiatives. California's LifeLine program offers additional benefits for residents, while states like Texas and Florida have partnered with providers to expand coverage options.
+      </p>
+
+      <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+        Some states focus on specific populations - seniors, veterans, or rural communities - with tailored programs that address unique connectivity challenges. These specialized programs often provide enhanced devices or unlimited data plans not available through standard federal assistance.
+      </p>
+
+      <div class="bg-green-50 p-6 rounded-xl mb-8">
+        <h3 class="text-xl font-semibold text-gray-900 mb-4">Popular State Program Features</h3>
+        <div class="space-y-3">
+          <p class="text-gray-700"><strong>Enhanced Coverage:</strong> Some states negotiate better rural coverage through local provider partnerships</p>
+          <p class="text-gray-700"><strong>Device Upgrades:</strong> Newer smartphones or tablets available in select state programs</p>
+          <p class="text-gray-700"><strong>Extra Data:</strong> Additional monthly data allowances beyond federal minimums</p>
+          <p class="text-gray-700"><strong>Technical Support:</strong> Dedicated customer service for program participants</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-12">
+      <h2 class="text-3xl font-bold text-gray-900 mb-6">Specialized Assistance Programs Worth Knowing</h2>
+      
+      <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+        Veterans can access specific communication assistance through VA programs, while tribal lands often have dedicated connectivity initiatives. These specialized options frequently offer benefits that standard programs cannot match.
+      </p>
+
+      <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+        Senior-focused programs recognize that older adults may need different support structures, offering simplified devices and enhanced customer service. Student assistance programs have also emerged, acknowledging that educational success depends on reliable connectivity.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-purple-50

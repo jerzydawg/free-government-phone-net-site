@@ -1,0 +1,203 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getSiteName, getKeyword, getDomain, getSiteURL } from '../lib/site-config';
+
+const siteName = getSiteName();
+const keyword = getKeyword();
+const domain = getDomain();
+const siteURL = getSiteURL();
+
+const title = `${keyword} - Top Free Phone Providers | ${siteName}`;
+const description = "Find the best free phone providers for government assistance programs. Compare top companies offering free phones and service through Lifeline and ACP programs.";
+const canonicalURL = `${siteURL}/providers`;
+
+const jsonLD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Best Free Phone Providers for Government Benefits",
+      "description": "Compare top companies offering free government phones and services through federal assistance programs.",
+      "author": {
+        "@type": "Organization",
+        "name": siteName
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": siteName,
+        "url": siteURL
+      },
+      "datePublished": "2025-12-12",
+      "dateModified": "2025-12-12",
+      "url": canonicalURL
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Select the Right Free Phone Provider",
+      "description": "Step-by-step process to choose the best free phone company for your needs",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Review Available Options",
+          "text": "Research which providers serve your area and compare their phone models and service plans."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Assess Coverage Quality",
+          "text": "Check network coverage maps to ensure strong signal strength in your location."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Compare Device Selection",
+          "text": "Look at available phone models to find one that meets your specific needs and preferences."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Submit Your Application",
+          "text": "Apply directly with your chosen provider or through their online application process."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which companies offer the best free government phones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Top providers include Safelink Wireless, Assurance Wireless, Q Link Wireless, and TruConnect. Each offers different phone models and service features through government programs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know which provider has coverage in my area?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check each provider's coverage map on their website or call their customer service. Most providers use major networks like Verizon, T-Mobile, or AT&T for coverage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I switch between free phone providers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, you can transfer your service to a different provider. Contact your new provider to start the transfer process - they'll help cancel your old service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between Lifeline and ACP providers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some companies participate in both programs, while others focus on just one. Lifeline provides phone service, while ACP offers internet discounts. Many providers offer both benefits."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Free Government Phone Provider Comparison",
+      "description": "Expert guidance on selecting the best free phone provider for government assistance programs",
+      "provider": {
+        "@type": "Organization",
+        "name": siteName
+      },
+      "serviceType": "Government Benefit Information"
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonical={canonicalURL}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLD)} />
+  
+  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <!-- Breadcrumb Navigation -->
+    <div class="bg-white border-b">
+      <div class="max-w-4xl mx-auto px-4 py-3">
+        <nav class="text-sm" aria-label="Breadcrumb">
+          <ol class="flex items-center space-x-2">
+            <li><a href="/" class="text-[var(--color-primary)] hover:underline">Home</a></li>
+            <li class="text-gray-500">›</li>
+            <li class="text-gray-900 font-medium">Top Free Phone Providers</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 py-8">
+      <!-- Hero Section -->
+      <div class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Free Government Phone</h1>
+        <p class="text-xl text-gray-700 max-w-2xl mx-auto">Find the perfect provider for your free phone service. Compare top companies and choose the best option for your needs.</p>
+      </div>
+
+      <!-- Main Content -->
+      <article class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+        <!-- Introduction Section -->
+        <section class="mb-10">
+          <h2 class="text-3xl font-bold text-gray-900 mb-6" style="color: var(--color-primary)">Your Guide to Free Phone Service Providers</h2>
+          <p class="text-lg text-gray-700 mb-6">Getting a Free Government Phone starts with picking the right company. Multiple providers offer free phones and service through federal programs, but they're not all the same. Each company brings different phone models, coverage areas, and extra features to the table.</p>
+          
+          <p class="text-lg text-gray-700 mb-6">Smart shoppers compare their options before applying. You want strong coverage where you live, a phone that fits your lifestyle, and reliable customer support. The good news? Competition between providers means better deals for you.</p>
+          
+          <p class="text-lg text-gray-700">Whether you need basic calling or smartphone features, there's a Free Government Phone provider that matches your needs. Let's explore your options and find the best fit.</p>
+        </section>
+
+        <!-- Top Providers Section -->
+        <section class="mb-10">
+          <h2 class="text-3xl font-bold text-gray-900 mb-6" style="color: var(--color-primary)">Leading Free Phone Companies</h2>
+          
+          <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div class="bg-gray-50 p-6 rounded-xl">
+              <h3 class="text-xl font-bold text-gray-900 mb-4">Safelink Wireless</h3>
+              <ul class="space-y-2 text-gray-700">
+                <li>• Runs on Verizon's nationwide network</li>
+                <li>• Android smartphones available</li>
+                <li>• Extra data packages possible</li>
+                <li>• Works in most rural areas</li>
+              </ul>
+            </div>
+            
+            <div class="bg-gray-50 p-6 rounded-xl">
+              <h3 class="text-xl font-bold text-gray-900 mb-4">Assurance Wireless</h3>
+              <ul class="space-y-2 text-gray-700">
+                <li>• T-Mobile network coverage</li>
+                <li>• Free smartphones with data plans</li>
+                <li>• International calling options</li>
+                <li>• Strong urban coverage</li>
+              </ul>
+            </div>
+            
+            <div class="bg-gray-50 p-6 rounded-xl">
+              <h3 class="text-xl font-bold text-gray-900 mb-4">Q Link Wireless</h3>
+              <ul class="space-y-2 text-gray-700">
+                <li>• Multiple network partnerships</li>
+                <li>• Tablet options available</li>
+                <li>• Flexible data allowances</li>
+                <li>• Quick activation process</li>
+              </ul>
+            </div>
+            
+            <div class="bg-gray-50 p-6 rounded-xl">
+              <h3 class="text-xl font-bold text-gray-900 mb-4">TruConnect</h3>
+              <ul class="space-y-2 text-gray-700">
+                <li>• Uses AT&T network infrastructure</li>
+                <li>• Hotspot capabilities included</li>
+                <li>• Family plan discounts</li>
+                <li>• Wide device selection</li>
+              </ul>
+            </div>
+          </div>
+          
+          <p class="text-gray-700">Each Free Government Phone provider focuses on different strengths. Safelink excels in rural coverage, while Assurance shines in cities. Q Link offers flexibility, and TruConnect provides premium features.</p>
+        </section>
+
+        <!-- How to Choose Section -->
+        <section class="mb-10">
+          <h2 class="text-3xl font-bold text-gray-900 mb-6" style="color: var(--color-primary)">Picking Your Perfect Provider</h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class

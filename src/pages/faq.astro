@@ -1,0 +1,195 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getSiteName, getKeyword, getDomain, getSiteURL } from '../lib/site-config';
+
+const siteName = getSiteName();
+const keyword = getKeyword();
+const domain = getDomain();
+const siteURL = getSiteURL();
+
+const pageTitle = `${keyword} - Common Questions Answered`;
+const pageDescription = `Get answers to your most important questions about free government phone programs. Learn about eligibility, application process, and service details.`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Free Government Phone Program Questions and Detailed Answers",
+      "description": "Complete answers to common questions about government phone assistance programs, eligibility requirements, and application procedures.",
+      "author": {
+        "@type": "Organization",
+        "name": siteName
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": siteName,
+        "logo": {
+          "@type": "ImageObject",
+          "url": `${siteURL}/favicon.ico`
+        }
+      },
+      "datePublished": "2025-12-12",
+      "dateModified": "2025-12-12",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": `${siteURL}/faq`
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What income requirements must I meet to get a free government phone?",
+          "@id": `${siteURL}/faq#income-requirements`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your household income must be at or below 135% of the Federal Poverty Guidelines to qualify for Lifeline services. For 2025, this means $20,385 annually for a single person or $27,465 for a two-person household. You can also qualify through participation in government assistance programs like SNAP, Medicaid, or housing assistance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does the application approval process typically take?",
+          "@id": `${siteURL}/faq#approval-time`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most free government phone applications are processed within 7-14 business days. Once approved, you'll receive your phone and service activation within 5-7 business days via mail. Emergency situations may qualify for expedited processing in certain states."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I keep my existing phone number when switching to the program?",
+          "@id": `${siteURL}/faq#number-transfer`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, you can transfer your current phone number to your new free government phone service. This process is called number porting and typically takes 1-3 business days to complete. Contact your provider during application to request number transfer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I need to move to a different state?",
+          "@id": `${siteURL}/faq#moving-states`,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can continue receiving Lifeline benefits when moving between states. Contact your service provider before relocating to update your address and ensure service availability in your new area. Some providers operate nationwide, while others serve specific regions."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": siteURL
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ",
+          "item": `${siteURL}/faq`
+        }
+      ]
+    }
+  ]
+};
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+  
+  <div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <!-- Breadcrumb Navigation -->
+    <nav class="bg-white shadow-sm border-b">
+      <div class="max-w-6xl mx-auto px-4 py-3">
+        <ol class="flex items-center space-x-2 text-sm">
+          <li><a href="/" class="text-[var(--color-primary)] hover:underline">Home</a></li>
+          <li class="text-gray-500">›</li>
+          <li class="text-gray-600">FAQ</li>
+        </ol>
+      </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 py-8">
+      <!-- Header Section -->
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4">{keyword}</h1>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Get clear answers to your most pressing questions about free government phone programs. 
+          Everything you need to know before applying is right here.
+        </p>
+      </div>
+
+      <!-- Main Content -->
+      <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+        <div class="prose max-w-none">
+          <p class="text-lg text-gray-700 mb-6">
+            Have questions about getting your Free Government Phone? You're not alone. Thousands of people ask similar questions every day about eligibility, applications, and service details. This guide addresses the most common concerns to help you understand exactly what you can expect from government phone assistance programs.
+          </p>
+
+          <p class="text-gray-700 mb-8">
+            The Lifeline program has helped millions of Americans stay connected since 1985. Today's program offers both traditional phone service and smartphones with data plans, making it easier than ever to access jobs, healthcare, education, and emergency services. Let's clear up any confusion about how this valuable program works.
+          </p>
+
+          <!-- Eligibility FAQs Section -->
+          <div class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6" style="color: var(--color-primary)">
+              Understanding Program Eligibility Requirements
+            </h2>
+            
+            <div class="space-y-6">
+              <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                  What income requirements must I meet to get a free government phone?
+                </h3>
+                <p class="text-gray-700">
+                  Your household income must be at or below 135% of the Federal Poverty Guidelines to qualify for Lifeline services. For 2025, this means $20,385 annually for a single person or $27,465 for a two-person household. You can also qualify through participation in government assistance programs like SNAP, Medicaid, or housing assistance.
+                </p>
+              </div>
+
+              <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                  Can college students qualify for free phone service?
+                </h3>
+                <p class="text-gray-700">
+                  College students may qualify if they meet income requirements or participate in federal assistance programs like Pell Grants, SNAP, or Medicaid. Student status alone doesn't automatically qualify you, but many students do meet the financial criteria. Check your eligibility based on your individual or household income.
+                </p>
+              </div>
+
+              <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                  Do I need a Social Security number to apply?
+                </h3>
+                <p class="text-gray-700">
+                  Yes, you need either a Social Security number or Tribal identification to apply for Lifeline benefits. This requirement helps prevent duplicate applications and ensures program integrity. Legal immigrants may use their Individual Taxpayer Identification Number (ITIN) in some cases.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Application FAQs Section -->
+          <div class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-900 mb-6" style="color: var(--color-primary)">
+              Questions About the Application Process
+            </h2>
+            
+            <div class="space-y-6">
+              <div class="bg-blue-50 rounded-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                  How long does the application approval process typically take?
+                </h3>
+                <p class="text-gray-700">
+                  Most Free Government Phone applications are processed within 7-14 business days. Once approved, you'll receive your phone and service activation within 5-7 business days via mail. Emergency situations may qualify for expedited processing in certain states.
+                </p>
+              </div>
+
+              <div class="bg-blue-50 rounded-lg p-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-3">
+                  What documents do I need to provide with my application?
+                </h3>
+                <p class="text-gray-700">
+                  You'll need proof of identity (driver's license or state ID), proof of address (utility bill or lease), and documentation of program participation or income verification. Accepted income documents include pay stubs, tax returns, or benefit award letters from qualifying programs.
+                </p>

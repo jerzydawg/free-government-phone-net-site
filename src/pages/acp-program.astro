@@ -1,0 +1,181 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getSiteName, getKeyword, getDomain, getSiteURL } from '../lib/site-config';
+
+const siteName = getSiteName();
+const keyword = getKeyword();
+const domain = getDomain();
+const siteURL = getSiteURL();
+
+const pageTitle = `${keyword} - ACP Free Internet & Phone | ${siteName}`;
+const pageDescription = `Get both free internet and phone service through the ACP program. ${keyword} connects eligible households to affordable communication services. Check your qualification status now.`;
+const canonicalURL = `${siteURL}/acp-program`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "ACP Program Benefits: Free Phone and Internet Access for Qualified Households",
+      "description": "Learn how the Affordable Connectivity Program provides discounted internet service and free government phones to eligible families nationwide.",
+      "author": {
+        "@type": "Organization",
+        "name": siteName
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": siteName,
+        "logo": {
+          "@type": "ImageObject",
+          "url": `${siteURL}/images/logo.png`
+        }
+      },
+      "datePublished": "2025-12-12",
+      "dateModified": "2025-12-12",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": canonicalURL
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Enroll in the ACP Program for Free Phone and Internet",
+      "description": "Complete guide to getting free internet and phone service through the Affordable Connectivity Program",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Review Qualification Requirements",
+          "text": "Check if your household meets income guidelines or participates in qualifying assistance programs like SNAP, Medicaid, or receives Federal Pell Grants."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Gather Required Documents",
+          "text": "Collect documentation proving your eligibility such as benefit letters, tax returns, or program enrollment verification."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Submit Your Application",
+          "text": "Complete the ACP application online, by mail, or through participating service providers in your area."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Choose Your Service Provider",
+          "text": "Select from approved ACP providers in your location and choose the internet and phone plan that meets your needs."
+        }
+      ]
+    },
+    {
+      "@type": "GovernmentService",
+      "name": "Affordable Connectivity Program",
+      "description": "Federal assistance program providing discounted broadband internet service and device support to eligible low-income households.",
+      "provider": {
+        "@type": "GovernmentOrganization",
+        "name": "Federal Communications Commission"
+      },
+      "serviceType": "Communication Assistance"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What monthly discount does ACP provide for internet service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The ACP program offers up to $30 monthly discount on internet service for qualified households. Families living on Tribal lands can receive up to $75 monthly discount on their broadband connection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get both ACP internet benefits and a free government phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, eligible households can receive both ACP internet discounts and participate in the Lifeline program for free phone service. These are separate federal programs that work together to provide comprehensive communication assistance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which programs make me eligible for ACP benefits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You qualify for ACP if you participate in SNAP, Medicaid, Federal Public Housing Assistance, SSI, WIC, or Lifeline. You also qualify if your household income is at or below 200% of Federal Poverty Guidelines or if you received a Federal Pell Grant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does ACP approval take after I apply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ACP application processing typically takes 10-14 business days once you submit all required documentation. You'll receive notification of your approval status and can then contact participating providers to activate your benefits."
+          }
+        }
+      ]
+    }
+  ]
+};
+---
+
+<Layout title={pageTitle} description={pageDescription} canonical={canonicalURL}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  
+  <!-- Breadcrumb Navigation -->
+  <nav class="bg-gray-50 py-3" aria-label="Breadcrumb">
+    <div class="container mx-auto px-4">
+      <ol class="flex items-center space-x-2 text-sm">
+        <li>
+          <a href="/" class="text-[var(--color-primary)] hover:underline">Home</a>
+        </li>
+        <li class="text-gray-500">/</li>
+        <li class="text-gray-700 font-medium">ACP Program</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-blue-900 via-blue-800 to-purple-900 text-white py-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">{keyword}</h1>
+        <p class="text-xl md:text-2xl mb-8 opacity-90">Get free internet service up to $30/month plus free phone through the ACP program</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/apply" class="bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-gray-900 font-bold py-3 px-6 rounded-xl shadow-lg inline-block transition-all duration-300">
+            Check Your ACP Eligibility
+          </a>
+          <a href="#what-is-acp" class="border-2 border-white text-white hover:bg-white hover:text-gray-900 font-semibold py-3 px-6 rounded-xl transition-all duration-300">
+            Learn More About ACP
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="py-12">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+
+        <!-- Intro Section -->
+        <section class="mb-12">
+          <div class="bg-white rounded-xl shadow-lg p-8">
+            <p class="text-lg leading-relaxed mb-6">
+              Need reliable internet and phone service but worried about the cost? The Affordable Connectivity Program (ACP) teams up with <span style="color: var(--color-primary)" class="font-semibold">Free Government Phone</span> services to provide comprehensive communication solutions. This federal initiative reduces your monthly internet bill while connecting you to free phone programs.
+            </p>
+            <p class="text-lg leading-relaxed">
+              Millions of American families now access affordable internet through ACP discounts of up to $30 monthly. Combined with Lifeline phone benefits, eligible households receive both free phone service and discounted broadband internet. <span style="color: var(--color-primary)" class="font-semibold">Free Government Phone</span> providers work directly with ACP to streamline your enrollment across both programs.
+            </p>
+          </div>
+        </section>
+
+        <!-- What is ACP Section -->
+        <section id="what-is-acp" class="mb-12">
+          <div class="bg-gray-50 rounded-xl p-8">
+            <h2 class="text-3xl font-bold mb-6" style="color: var(--color-primary)">Understanding the ACP Program Benefits</h2>
+            <p class="text-lg leading-relaxed mb-6">
+              The Affordable Connectivity Program represents the largest internet affordability initiative in American history. Unlike other assistance programs, ACP focuses specifically on making broadband internet accessible to low-income households nationwide.
+            </p>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-white p-6 rounded-lg shadow">
+                <div class="flex items-center mb-4">
+                  <div class="w-12 h-12 rounded-full flex items-center justify-center mr-4" style="background-color: var(--color-primary)">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.

@@ -1,0 +1,185 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getSiteName, getKeyword, getDomain, getSiteURL } from '../lib/site-config';
+
+const siteName = getSiteName();
+const keyword = getKeyword();
+const domain = getDomain();
+const siteURL = getSiteURL();
+
+const pageTitle = "Emergency Broadband Program to ACP - Free Government Phone";
+const pageDescription = "Learn about the Emergency Broadband Program transition to ACP and discover current free internet options. Get free government internet assistance today.";
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "headline": "Understanding Free Internet Programs and EBB to ACP Changes",
+          "description": "Complete overview of how the Emergency Broadband Program transitioned to ACP and what free internet options exist for qualified households today.",
+          "author": {
+            "@type": "Organization",
+            "name": "Free Government Phone"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Free Government Phone"
+          },
+          "datePublished": "2025-12-12",
+          "dateModified": "2025-12-12"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Did the Emergency Broadband Program really end permanently?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The EBB program concluded in December 2021 when it transitioned to the Affordable Connectivity Program. Eligible households can still receive free internet assistance through ACP and other federal programs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I find free internet if ACP isn't available in my area?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Check with Lifeline providers for discounted internet services, look into local municipal broadband programs, or contact community organizations that offer digital equity assistance. Many areas have multiple options."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What documents show I qualify for free internet programs?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You'll need proof of government assistance participation (SNAP, Medicaid, WIC cards) or income documentation showing household earnings at or below program thresholds. School lunch documentation also qualifies."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can households receive both phone and internet assistance?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, many households qualify for both Lifeline phone services and internet assistance programs. You can often bundle these services or receive them separately depending on your needs and provider options."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "HowTo",
+          "name": "Steps to Apply for Free Internet Programs After EBB",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "name": "Review Current Assistance Programs",
+              "text": "Research available internet assistance programs in your area including ACP successor programs, Lifeline internet options, and local broadband initiatives."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Gather Required Documentation",
+              "text": "Collect proof of government benefit participation, income statements, or other qualifying documents that demonstrate your household meets program requirements."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Submit Application Materials",
+              "text": "Complete the application process with your chosen provider or program administrator, ensuring all required documentation is included and accurate."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Confirm Service Activation",
+              "text": "Follow up on your application status and coordinate service installation or activation once your eligibility is approved."
+            }
+          ]
+        },
+        {
+          "@type": "GovernmentService",
+          "name": "Free Government Internet Programs",
+          "description": "Federal assistance programs providing free or discounted internet access to qualified low-income households, including transitions from Emergency Broadband to current offerings.",
+          "provider": {
+            "@type": "GovernmentOrganization",
+            "name": "Federal Communications Commission"
+          },
+          "audience": "Low-income households meeting federal assistance program criteria"
+        }
+      ]
+    }
+  </script>
+
+  <main>
+    <!-- Breadcrumb -->
+    <nav class="bg-gray-50 py-4 mb-8" aria-label="Breadcrumb">
+      <div class="container mx-auto px-4">
+        <ol class="flex items-center space-x-2 text-sm">
+          <li><a href="/" class="text-[var(--color-primary)] hover:underline">Home</a></li>
+          <li class="text-gray-500">›</li>
+          <li class="text-gray-700">Emergency Broadband Program</li>
+        </ol>
+      </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+      <!-- Header Section -->
+      <div class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--color-primary)">Free Government Phone</h1>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Discover how the Emergency Broadband Program evolved and what free internet options remain available for qualifying households in 2025.</p>
+      </div>
+
+      <!-- Main Content -->
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+          <!-- Introduction -->
+          <section class="mb-10">
+            <h2 class="text-3xl font-bold mb-6" style="color: var(--color-primary)">Free Internet Program Changes You Need to Know</h2>
+            <p class="text-gray-700 text-lg leading-relaxed mb-4">
+              Many people wonder what happened to free internet programs after hearing about the Emergency Broadband Program. The truth is, government assistance for internet access didn't disappear - it transformed into new programs designed to help even more families stay connected.
+            </p>
+            <p class="text-gray-700 text-lg leading-relaxed mb-4">
+              Finding reliable internet assistance requires understanding which programs currently operate and how to access them. <strong style="color: var(--color-primary)">Free Government Phone</strong> helps you navigate these changes and connect with available resources.
+            </p>
+            <p class="text-gray-700 text-lg leading-relaxed">
+              Whether you received EBB benefits before or you're exploring free internet options for the first time, multiple pathways exist to reduce your monthly connectivity costs. Let's explore what's available right now.
+            </p>
+          </section>
+
+          <!-- What Was EBB -->
+          <section class="mb-10">
+            <h2 class="text-3xl font-bold mb-6" style="color: var(--color-primary)">Understanding the Original Emergency Broadband Program</h2>
+            <p class="text-gray-700 text-lg leading-relaxed mb-4">
+              The Emergency Broadband Program launched in May 2021 as a temporary response to pandemic-related connectivity challenges. This program provided up to $50 monthly internet discounts and device support to qualified households nationwide.
+            </p>
+            <p class="text-gray-700 text-lg leading-relaxed mb-4">
+              EBB served over 9 million households during its operation period. The program proved so successful that Congress recognized the ongoing need for permanent internet assistance beyond emergency circumstances.
+            </p>
+            <div class="bg-blue-50 border-l-4 border-blue-400 p-6 my-6">
+              <h3 class="text-xl font-semibold mb-3 text-blue-900">Key EBB Features That Helped Millions</h3>
+              <ul class="text-blue-800 space-y-2">
+                <li>• Monthly internet bill reductions up to $50</li>
+                <li>• One-time device discounts up to $100</li>
+                <li>• Participation from hundreds of internet providers</li>
+                <li>• Streamlined application process for quick approval</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Transition to ACP -->
+          <section class="mb-10">
+            <h2 class="text-3xl font-bold mb-6" style="color: var(--color-primary)">How EBB Evolved Into Long-Term Solutions</h2>
+            <p class="text-gray-700 text-lg leading-relaxed mb-4">
+              When EBB concluded in December 2021, it transitioned directly into the Affordable Connectivity Program (ACP). This transition maintained service for existing participants while expanding eligibility to reach additional households.
+            </p>
+            <p class="text-gray-700 text-lg leading-relaxed mb-4">
+              ACP offered enhanced benefits including expanded eligibility criteria and increased provider participation. The program demonstrated how temporary emergency measures could evolve into sustainable support systems for digital equity.
+            </p>
+            <p class="text-gray-700 text-lg leading-relaxed">
+              Even as federal programs change, the core mission remains consistent: ensuring affordable internet access for households that need it most. <strong style="color: var(--color-primary)">Free Government Phone</strong> tracks these program developments to keep you informed about available assistance.
+            </p>
+          </section>
+
+          <!-- Current Options -->
+          <section class="mb-10">
+            <h2 class="text-3xl font-bold mb-6" style="color: var(--color-primary)">Current Free Internet Programs and Alternatives</h2>
+            <p class="text-gray-700 text-lg leading-relaxed mb-4">
+              Multiple internet assistance options exist today

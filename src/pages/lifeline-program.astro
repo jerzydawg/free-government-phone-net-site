@@ -1,0 +1,188 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getSiteName, getKeyword, getDomain, getSiteURL } from '../lib/site-config';
+
+const siteName = getSiteName();
+const keyword = getKeyword();
+const domain = getDomain();
+const siteURL = getSiteURL();
+
+const title = `${keyword} - Lifeline Free Phone Program | ${siteName}`;
+const description = "Get your free phone through the Lifeline program. Free monthly service, free data, and smartphones for qualifying households. Apply today and start saving.";
+const canonicalURL = `${siteURL}/lifeline-program`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to Get Your Free Phone Through the Lifeline Program",
+      "description": "Complete details on accessing free phones and monthly service through the federal Lifeline assistance program for eligible households.",
+      "author": {
+        "@type": "Organization",
+        "name": siteName
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": siteName,
+        "url": siteURL
+      },
+      "datePublished": "2025-12-12",
+      "dateModified": "2025-12-12",
+      "url": canonicalURL
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What exactly do you receive with a Lifeline free phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lifeline participants get a free smartphone or basic phone, plus monthly service that includes talk minutes, unlimited texting, and data allowance. The exact amounts vary by provider, but all plans include essential communication features at no cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you stack Lifeline benefits with other assistance programs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, eligible households can receive both Lifeline and ACP (Affordable Connectivity Program) benefits simultaneously. This combination provides maximum savings on phone and internet services for qualifying families."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How quickly can you get approved for Lifeline service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most Lifeline applications are processed within 7-10 business days. Once approved, your free phone and service typically activate within 3-5 business days after receiving your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need to provide documentation for Lifeline eligibility?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, you'll need to show proof of income or participation in qualifying government programs like SNAP, Medicaid, or TANF. Acceptable documents include benefit award letters, tax returns, or pay stubs."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Apply for Lifeline Free Phone Service",
+      "description": "Step-by-step process to get your free phone through the Lifeline program",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Review Your Eligibility Status",
+          "text": "Check if your household income is at or below 135% of Federal Poverty Guidelines or if you participate in qualifying assistance programs like SNAP, Medicaid, or housing assistance."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Gather Required Documents",
+          "text": "Collect proof of income or benefit participation, such as award letters, tax returns, or program enrollment documents. You'll also need a valid ID and proof of address."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Complete Your Application",
+          "text": "Submit your Lifeline application online or through a participating provider. Provide accurate information about your household size, income, and current benefit programs."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Wait for Processing",
+          "text": "Your application will be reviewed within 7-10 business days. You'll receive notification via email or mail about your approval status and next steps."
+        }
+      ]
+    },
+    {
+      "@type": "GovernmentService",
+      "name": "Lifeline Phone Assistance Program",
+      "description": "Federal program providing free phones and monthly service to eligible low-income households across the United States.",
+      "provider": {
+        "@type": "GovernmentOrganization",
+        "name": "Federal Communications Commission"
+      },
+      "serviceArea": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "audience": {
+        "@type": "Audience",
+        "name": "Low-income households"
+      }
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description} canonical={canonicalURL}>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  
+  <div class="min-h-screen bg-gray-50">
+    <!-- Breadcrumb Navigation -->
+    <div class="bg-white border-b">
+      <div class="container mx-auto px-4 py-3">
+        <nav class="text-sm">
+          <ol class="flex items-center space-x-2">
+            <li><a href="/" class="text-[var(--color-primary)] hover:underline">Home</a></li>
+            <li class="text-gray-500">/</li>
+            <li class="text-gray-700">Lifeline Program</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-blue-600 to-purple-700 text-white py-16">
+      <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">{keyword}</h1>
+        <p class="text-xl mb-8 max-w-3xl mx-auto">Get your free smartphone and monthly service through the federal Lifeline program. No upfront costs, no contracts, just essential communication for qualifying households.</p>
+        <a href="/apply" class="bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-gray-900 font-bold py-3 px-6 rounded-xl shadow-lg inline-block transition-all duration-300">
+          Check Your Eligibility Now
+        </a>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+      <div class="max-w-4xl mx-auto">
+        <!-- Introduction -->
+        <section class="mb-12">
+          <p class="text-lg text-gray-700 leading-relaxed mb-6">
+            The Lifeline program represents one of America's most valuable communication assistance initiatives. This federal program puts free phones directly into the hands of qualifying households, ensuring everyone has access to essential communication services. Through {siteName}, millions of Americans discover how simple it is to get their free device and monthly service.
+          </p>
+          
+          <p class="text-lg text-gray-700 leading-relaxed">
+            Whether you need to stay connected with family, search for employment opportunities, or handle important appointments, a Free Government Phone through Lifeline removes financial barriers. The program operates nationwide, serving both urban and rural communities with reliable phone service that costs participants nothing.
+          </p>
+        </section>
+
+        <!-- What is Lifeline -->
+        <section class="mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-6">Understanding the Lifeline Phone Program</h2>
+          
+          <div class="bg-white rounded-xl shadow-lg p-8 mb-6">
+            <p class="text-gray-700 mb-4">
+              Lifeline started in 1985 as a federal program designed to make phone service affordable for low-income Americans. Today, it provides completely free smartphones and monthly service to eligible households. The program receives funding through the Universal Service Fund, which means taxpayers don't directly pay for these services.
+            </p>
+            
+            <p class="text-gray-700 mb-4">
+              Every Free Government Phone distributed through Lifeline comes with genuine value. Recipients get modern smartphones capable of making calls, sending texts, and accessing the internet. Monthly service includes talk time, unlimited texting, and data allowances that meet everyday communication needs.
+            </p>
+            
+            <p class="text-gray-700">
+              The Federal Communications Commission oversees Lifeline, ensuring program integrity and service quality. Participating wireless providers must meet strict standards for network coverage, customer service, and device quality. This oversight guarantees that free phone recipients receive reliable service comparable to paid plans.
+            </p>
+          </div>
+        </section>
+
+        <!-- What You Get -->
+        <section class="mb-12">
+          <h2 class="text-3xl font-bold text-gray-800 mb-6">Your Complete Free Phone Package</h2>
+          
+          <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+              <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4" style="background-color: var(--color-primary)">
+                <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.

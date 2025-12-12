@@ -1,0 +1,160 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getSiteName, getKeyword, getDomain, getSiteURL } from '../../lib/site-config';
+
+const siteName = getSiteName();
+const keyword = getKeyword();
+const domain = getDomain();
+const siteURL = getSiteURL();
+
+const title = `${keyword} by State - Find Local Programs | ${siteName}`;
+const description = `Find ${keyword.toLowerCase()} programs in your state. Browse local assistance options, state-specific providers, and regional eligibility requirements across all 50 states.`;
+
+const states = [
+  { name: 'Alabama', code: 'alabama', providers: 12, participants: '89,000' },
+  { name: 'Alaska', code: 'alaska', providers: 8, participants: '23,000' },
+  { name: 'Arizona', code: 'arizona', providers: 15, participants: '156,000' },
+  { name: 'Arkansas', code: 'arkansas', providers: 11, participants: '78,000' },
+  { name: 'California', code: 'california', providers: 22, participants: '892,000' },
+  { name: 'Colorado', code: 'colorado', providers: 14, participants: '98,000' },
+  { name: 'Connecticut', code: 'connecticut', providers: 9, participants: '67,000' },
+  { name: 'Delaware', code: 'delaware', providers: 7, participants: '34,000' },
+  { name: 'Florida', code: 'florida', providers: 19, participants: '445,000' },
+  { name: 'Georgia', code: 'georgia', providers: 16, participants: '234,000' },
+  { name: 'Hawaii', code: 'hawaii', providers: 6, participants: '45,000' },
+  { name: 'Idaho', code: 'idaho', providers: 9, participants: '52,000' },
+  { name: 'Illinois', code: 'illinois', providers: 17, participants: '289,000' },
+  { name: 'Indiana', code: 'indiana', providers: 13, participants: '167,000' },
+  { name: 'Iowa', code: 'iowa', providers: 10, participants: '78,000' },
+  { name: 'Kansas', code: 'kansas', providers: 11, participants: '67,000' },
+  { name: 'Kentucky', code: 'kentucky', providers: 12, participants: '123,000' },
+  { name: 'Louisiana', code: 'louisiana', providers: 13, participants: '134,000' },
+  { name: 'Maine', code: 'maine', providers: 8, participants: '56,000' },
+  { name: 'Maryland', code: 'maryland', providers: 12, participants: '145,000' },
+  { name: 'Massachusetts', code: 'massachusetts', providers: 11, participants: '178,000' },
+  { name: 'Michigan', code: 'michigan', providers: 16, participants: '267,000' },
+  { name: 'Minnesota', code: 'minnesota', providers: 13, participants: '134,000' },
+  { name: 'Mississippi', code: 'mississippi', providers: 10, participants: '89,000' },
+  { name: 'Missouri', code: 'missouri', providers: 14, participants: '156,000' },
+  { name: 'Montana', code: 'montana', providers: 9, participants: '34,000' },
+  { name: 'Nebraska', code: 'nebraska', providers: 10, participants: '45,000' },
+  { name: 'Nevada', code: 'nevada', providers: 12, participants: '78,000' },
+  { name: 'New Hampshire', code: 'new-hampshire', providers: 7, participants: '34,000' },
+  { name: 'New Jersey', code: 'new-jersey', providers: 14, participants: '223,000' },
+  { name: 'New Mexico', code: 'new-mexico', providers: 11, participants: '67,000' },
+  { name: 'New York', code: 'new-york', providers: 18, participants: '567,000' },
+  { name: 'North Carolina', code: 'north-carolina', providers: 15, participants: '234,000' },
+  { name: 'North Dakota', code: 'north-dakota', providers: 8, participants: '23,000' },
+  { name: 'Ohio', code: 'ohio', providers: 16, participants: '298,000' },
+  { name: 'Oklahoma', code: 'oklahoma', providers: 12, participants: '112,000' },
+  { name: 'Oregon', code: 'oregon', providers: 13, participants: '134,000' },
+  { name: 'Pennsylvania', code: 'pennsylvania', providers: 17, participants: '334,000' },
+  { name: 'Rhode Island', code: 'rhode-island', providers: 6, participants: '34,000' },
+  { name: 'South Carolina', code: 'south-carolina', providers: 12, participants: '134,000' },
+  { name: 'South Dakota', code: 'south-dakota', providers: 8, participants: '28,000' },
+  { name: 'Tennessee', code: 'tennessee', providers: 14, participants: '189,000' },
+  { name: 'Texas', code: 'texas', providers: 21, participants: '678,000' },
+  { name: 'Utah', code: 'utah', providers: 11, participants: '67,000' },
+  { name: 'Vermont', code: 'vermont', providers: 6, participants: '23,000' },
+  { name: 'Virginia', code: 'virginia', providers: 14, participants: '189,000' },
+  { name: 'Washington', code: 'washington', providers: 15, participants: '178,000' },
+  { name: 'West Virginia', code: 'west-virginia', providers: 9, participants: '56,000' },
+  { name: 'Wisconsin', code: 'wisconsin', providers: 13, participants: '145,000' },
+  { name: 'Wyoming', code: 'wyoming', providers: 7, participants: '18,000' }
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": `${keyword} Programs by State`,
+  "description": description,
+  "url": `${siteURL}/states/`,
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": "State Phone Assistance Programs",
+    "numberOfItems": states.length,
+    "itemListElement": states.map((state, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "GovernmentService",
+        "name": `${keyword} in ${state.name}`,
+        "url": `${siteURL}/states/${state.code}/`,
+        "description": `Find ${keyword.toLowerCase()} providers and programs available in ${state.name}`,
+        "serviceLocation": {
+          "@type": "State",
+          "name": state.name
+        },
+        "provider": {
+          "@type": "GovernmentOrganization",
+          "name": siteName
+        }
+      }
+    }))
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": siteURL
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "States",
+        "item": `${siteURL}/states/`
+      }
+    ]
+  }
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which states offer the best Free Government Phone programs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every state participates in federal programs, but California, Texas, Florida, and New York have the most provider options. Rural states often have specialized carriers that focus on coverage in remote areas."
+      }
+    },
+    {
+      "@type": "Question", 
+      "name": "Are Free Government Phone requirements the same in every state?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Federal eligibility rules apply nationwide, but some states add their own qualifying programs. For example, certain states include additional state assistance programs as qualifying criteria beyond the standard federal list."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I keep my Free Government Phone if I move to another state?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, your service typically transfers when you move. Contact your provider to update your address and ensure service coverage in your new state. Some carriers operate nationwide while others serve specific regions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Free Government Phone programs work in remote areas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Coverage varies by provider and location. Rural areas often have fewer carrier options but specialized providers focus on serving remote communities. Check coverage maps for your specific address before choosing a provider."
+      }
+    }
+  ]
+};
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>
+
+  <main>
+    <!-- Breadcrumb Navigation -->
+    <nav class="bg-gray-50 border

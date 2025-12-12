@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.free-government-phone.net"
+        }
+      ],
+      "destination": "https://free-government-phone.net/:path*",
+      "permanent": true
+    }
+  ]
+}

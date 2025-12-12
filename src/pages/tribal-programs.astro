@@ -1,0 +1,194 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getSiteName, getKeyword, getDomain, getSiteURL } from '../lib/site-config';
+
+const siteName = getSiteName();
+const keyword = getKeyword();
+const domain = getDomain();
+const siteURL = getSiteURL();
+
+const pageTitle = `${keyword} - Enhanced Tribal Programs & Benefits`;
+const pageDescription = `Tribal lands receive enhanced Free Government Phone benefits with unlimited data and priority support. Check if your reservation qualifies for special Lifeline rates today.`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Enhanced Tribal Lifeline Programs Provide Superior Phone Benefits",
+      "description": "Tribal communities receive improved government phone assistance with enhanced data allowances and specialized support services through federal Lifeline programs.",
+      "author": {
+        "@type": "Organization",
+        "name": siteName
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": siteName,
+        "logo": {
+          "@type": "ImageObject",
+          "url": `${siteURL}/logo.png`
+        }
+      },
+      "datePublished": "2025-12-12",
+      "dateModified": "2025-12-12",
+      "mainEntityOfPage": `${siteURL}/tribal-programs`
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do tribal lands receive different Lifeline benefits than other areas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, tribal lands receive enhanced benefits including unlimited data plans, higher monthly discounts, and specialized customer support through the Enhanced Tribal Lifeline program."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which tribal areas qualify for enhanced phone services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All federally recognized tribal lands, including reservations, pueblos, rancherias, and Alaska Native villages, qualify for enhanced Lifeline benefits with improved data and calling features."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can tribal members living off-reservation access these benefits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tribal members must reside on qualifying tribal lands to receive enhanced benefits. Those living off-reservation can still access standard Lifeline services with regular monthly allowances."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much data do tribal participants receive monthly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enhanced Tribal Lifeline provides unlimited high-speed data compared to the standard 4.5GB monthly allowance, ensuring better connectivity for tribal communities in remote areas."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to Access Enhanced Tribal Phone Benefits",
+      "description": "Step-by-step process for tribal land residents to obtain enhanced government phone services",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Confirm Tribal Land Residence",
+          "text": "Verify that your address falls within federally recognized tribal lands using the FCC's tribal lands database or contact your tribal office for confirmation."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Gather Required Documentation", 
+          "text": "Collect proof of tribal land residence, income documentation showing qualification for federal assistance, and valid identification to complete your application."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Submit Enhanced Application",
+          "text": "Complete the Enhanced Tribal Lifeline application through approved providers, noting your tribal land address to receive upgraded benefits and data allowances."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Activate Your Service",
+          "text": "Receive your phone within 5-7 business days and activate unlimited data service with specialized tribal customer support for technical assistance."
+        }
+      ]
+    },
+    {
+      "@type": "GovernmentService",
+      "name": "Enhanced Tribal Lifeline Program",
+      "description": "Specialized government phone assistance program providing unlimited data and enhanced support for tribal communities on federally recognized lands.",
+      "provider": {
+        "@type": "GovernmentOrganization",
+        "name": "Federal Communications Commission"
+      },
+      "serviceArea": {
+        "@type": "Place",
+        "name": "Federally Recognized Tribal Lands"
+      },
+      "audience": {
+        "@type": "Audience",
+        "name": "Tribal Land Residents"
+      }
+    }
+  ]
+};
+---
+
+<Layout title={pageTitle} description={pageDescription}>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  
+  <!-- Breadcrumb -->
+  <nav class="bg-gray-50 py-3" aria-label="Breadcrumb">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-center space-x-2 text-sm">
+        <a href="/" class="text-[var(--color-primary)] hover:underline">Home</a>
+        <span class="text-gray-500">/</span>
+        <span class="text-gray-700">Tribal Programs</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-blue-600 via-purple-600 to-blue-800 text-white py-16">
+      <div class="max-w-6xl mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">{keyword}</h1>
+        <p class="text-xl md:text-2xl mb-8 text-blue-100">Enhanced Benefits for Tribal Communities</p>
+        <p class="text-lg mb-8 max-w-3xl mx-auto text-blue-50">
+          Discover how tribal lands receive superior government phone benefits with unlimited data, enhanced customer support, and priority service through the Enhanced Tribal Lifeline program.
+        </p>
+        <a href="/apply" class="bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-gray-900 font-bold py-3 px-6 rounded-xl shadow-lg inline-block transition-all duration-300 transform hover:scale-105">
+          CONFIRM TRIBAL ELIGIBILITY
+        </a>
+      </div>
+    </section>
+
+    <!-- Enhanced Tribal Benefits -->
+    <section id="tribal-benefits" class="py-16 bg-white">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12" style="color: var(--color-primary)">Enhanced Tribal Phone Program Benefits</h2>
+        
+        <p class="text-lg mb-8 leading-relaxed">
+          Residents of federally recognized tribal lands receive significantly better benefits through the Enhanced Tribal Lifeline program. Unlike standard Lifeline service, tribal participants enjoy unlimited high-speed data, priority customer support, and additional monthly discounts designed specifically for remote community needs.
+        </p>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+          <div class="text-center p-6 bg-gray-50 rounded-xl">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center text-white text-2xl" style="background-color: var(--color-primary)">
+              📶
+            </div>
+            <h3 class="text-xl font-bold mb-3">Unlimited Data</h3>
+            <p>No monthly data caps or throttling - essential for rural connectivity where wifi options are limited.</p>
+          </div>
+          
+          <div class="text-center p-6 bg-gray-50 rounded-xl">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center text-white text-2xl" style="background-color: var(--color-primary)">
+              🏔️
+            </div>
+            <h3 class="text-xl font-bold mb-3">Enhanced Coverage</h3>
+            <p>Specialized network infrastructure designed for tribal lands with improved signal strength in remote areas.</p>
+          </div>
+          
+          <div class="text-center p-6 bg-gray-50 rounded-xl">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center text-white text-2xl" style="background-color: var(--color-primary)">
+              💬
+            </div>
+            <h3 class="text-xl font-bold mb-3">Priority Support</h3>
+            <p>Dedicated customer service teams trained in tribal community needs and faster resolution times.</p>
+          </div>
+        </div>
+
+        <p class="text-lg leading-relaxed">
+          The enhanced program recognizes the unique challenges facing tribal communities. Remote locations often lack reliable internet infrastructure, making mobile data crucial for accessing healthcare, education, and employment opportunities. {siteName} participants on tribal lands receive these superior benefits at no additional cost.
+        </p>
+      </div>
+    </section>
+
+    <!-- What You Get -->
+    <section id="what-you-get" class="py-16 bg-gray-50">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12" style="color: var(--color-
