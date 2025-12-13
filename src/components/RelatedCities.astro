@@ -1,6 +1,6 @@
 ---
 import { getDomain, getDesignDNA, useSubdomains, getCitySubdomainURL } from '../lib/site-config';
-import { createCitySlug } from '../lib/slug-utils.js';
+import { createCitySlug, createStateSlug } from '../lib/slug-utils.js';
 import { getViewProgramsText } from '../lib/microcopy-variations';
 
 export interface Props {
@@ -48,8 +48,9 @@ const relatedCities = cities
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8 text-gray-900">
         {relatedCities.map((city) => {
           const citySlug = createCitySlug(city.name);
+          const stateNameSlug = createStateSlug(stateName);
           const cityUrl = useSubdomains()
-            ? getCitySubdomainURL(citySlug, city.state_abbreviation.toLowerCase())
+            ? getCitySubdomainURL(citySlug, city.state_abbreviation.toLowerCase(), stateNameSlug)
             : `/${city.state_abbreviation.toLowerCase()}/${citySlug}/`;
           return (
           <a 

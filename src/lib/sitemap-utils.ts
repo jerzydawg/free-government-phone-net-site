@@ -1,6 +1,6 @@
 import { supabase } from './supabase';
 import { getSiteURL, useSubdomains, getCitySubdomainURL, getDomain } from './site-config';
-import { createCitySlug } from './slug-utils.js';
+import { createCitySlug, createStateSlug } from './slug-utils.js';
 
 const URLS_PER_SITEMAP = 10000;
 
@@ -67,7 +67,7 @@ export async function getCitiesForSitemap(offset: number, limit: number): Promis
       
       const { data, error } = await supabase
         .from('cities')
-        .select('name, states(abbreviation)')
+        .select('name, states(abbreviation, name)')
         .order('population', { ascending: false })
         .range(rangeStart, rangeEnd);
       
@@ -84,13 +84,25 @@ export async function getCitiesForSitemap(offset: number, limit: number): Promis
       for (const city of data) {
         const cityName = city.name;
         const stateAbbr = city.states?.abbreviation || '';
+        const stateName = (city.states as any)?.name || '';
         
         if (!cityName || !stateAbbr) continue;
         
         const citySlug = createCitySlug(cityName);
-        const cityUrl = useSubdomainMode 
-          ? getCitySubdomainURL(citySlug, stateAbbr.toLowerCase())
-          : `${SITE_URL}/${stateAbbr.toLowerCase()}/${citySlug}/`;
+        let cityUrl: string;
+        
+        if (useSubdomainMode) {
+          // New format: {state-name-slug}.domain.com/{city-slug}-{state-abbr}.php
+          if (stateName) {
+            const stateNameSlug = createStateSlug(stateName);
+            cityUrl = getCitySubdomainURL(citySlug, stateAbbr.toLowerCase(), stateNameSlug);
+          } else {
+            // Fallback to old format if state name not available
+            cityUrl = getCitySubdomainURL(citySlug, stateAbbr.toLowerCase());
+          }
+        } else {
+          cityUrl = `${SITE_URL}/${stateAbbr.toLowerCase()}/${citySlug}/`;
+        }
         
         // Only add if URL is unique
         if (!cityUrls.has(cityUrl)) {
@@ -137,12 +149,47 @@ export function generateCitySitemapXML(cities: Array<{ name: string; state_abbr:
 `;
 
   // Add city pages - match reference site: changefreq=weekly, priority=0.8
+  // Note: We need to fetch state names for proper URL generation
   const cityUrls = new Set<string>();
+  
+  // Fetch state names for all unique states in this batch
+  const uniqueStateAbbrs = [...new Set(shuffledCities.map(c => c.state_abbr))];
+  const stateNameMap = new Map<string, string>();
+  
+  if (supabase && uniqueStateAbbrs.length > 0) {
+    try {
+      const { data: statesData } = await supabase
+        .from('states')
+        .select('abbreviation, name')
+        .in('abbreviation', uniqueStateAbbrs.map(abbr => abbr.toUpperCase()));
+      
+      if (statesData) {
+        statesData.forEach(state => {
+          stateNameMap.set(state.abbreviation.toLowerCase(), state.name);
+        });
+      }
+    } catch (err) {
+      console.error('[Sitemap] Error fetching state names:', err);
+    }
+  }
+  
   for (const city of shuffledCities) {
     const citySlug = createCitySlug(city.name);
-    const cityUrl = useSubdomainMode 
-      ? getCitySubdomainURL(citySlug, city.state_abbr.toLowerCase())
-      : `${SITE_URL}/${city.state_abbr.toLowerCase()}/${citySlug}/`;
+    let cityUrl: string;
+    
+    if (useSubdomainMode) {
+      // New format: {state-name-slug}.domain.com/{city-slug}-{state-abbr}.php
+      const stateName = stateNameMap.get(city.state_abbr.toLowerCase());
+      if (stateName) {
+        const stateNameSlug = createStateSlug(stateName);
+        cityUrl = getCitySubdomainURL(citySlug, city.state_abbr.toLowerCase(), stateNameSlug);
+      } else {
+        // Fallback to old format if state name not available
+        cityUrl = getCitySubdomainURL(citySlug, city.state_abbr.toLowerCase());
+      }
+    } else {
+      cityUrl = `${SITE_URL}/${city.state_abbr.toLowerCase()}/${citySlug}/`;
+    }
     
     // Skip duplicates (shouldn't happen, but safety check)
     if (cityUrls.has(cityUrl)) {

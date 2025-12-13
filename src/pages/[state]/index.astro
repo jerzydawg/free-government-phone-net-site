@@ -3,11 +3,11 @@ export const prerender = false;
 import Layout from '../../layouts/Layout.astro';
 import AboveFoldCTA from '../../components/AboveFoldCTA.astro';
 import { supabase, createClient } from "../../lib/supabase";
-import { createCitySlug } from '../../lib/slug-utils.js';
+import { createCitySlug, createStateSlug } from '../../lib/slug-utils.js';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import RegionalStates from '../../components/RegionalStates.astro';
 import RelatedContent from '../../components/RelatedContent.astro';
-import { getSiteURL, getDomain, getKeywordId, getSiteName, getDesignDNA, useSubdomains, getStateSubdomainURL } from '../../lib/site-config';
+import { getSiteURL, getDomain, getKeywordId, getSiteName, getDesignDNA, useSubdomains, getStateSubdomainURL, getCitySubdomainURL } from '../../lib/site-config';
 import { getStateContentVariations } from '../../lib/state-content-variations';
 import { loadKeywordVariations } from '../../lib/variations/shared/keyword-loader';
 
@@ -169,8 +169,10 @@ if (!stateData) {
 // Get domain-based content variations for unique content across 1000+ sites
 const variations = getStateContentVariations(DOMAIN, stateData.name, stateData.abbreviation);
 // Use subdomain URL if subdomain mode is enabled, otherwise use path-based URL
+// New format: state name slug in subdomain (e.g., oregon.freegovernmentphone.org)
+const stateNameSlug = createStateSlug(stateData.name);
 const canonicalURL = useSubdomains() 
-  ? getStateSubdomainURL(stateData.abbreviation.toLowerCase())
+  ? getStateSubdomainURL(stateNameSlug)
   : `${SITE_URL}/${stateData.abbreviation.toLowerCase()}/`;
 
 // Generate state-specific H1 - use headingIntro from variations which is state-specific
@@ -316,9 +318,15 @@ if (!seoTitle || !seoTitle.includes(stateData.name)) {
           <div class="max-w-4xl mx-auto">
             <h2 class="text-gray-900 text-3xl font-bold text-center mb-8 ">{variations.headingCities}</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {cities.map((city) => (
+              {cities.map((city) => {
+                const citySlug = createCitySlug(city.name);
+                const stateNameSlug = createStateSlug(stateData.name);
+                const cityUrl = useSubdomains()
+                  ? getCitySubdomainURL(citySlug, stateData.abbreviation.toLowerCase(), stateNameSlug)
+                  : `/${state}/${citySlug}/`;
+                return (
                 <a 
-                  href={`/${state}/${createCitySlug(city.name)}/`}
+                  href={cityUrl}
                   class="block p-6 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow"
                 >
                   <h3 class="text-gray-900 font-semibold text-lg mb-2 ">{city.name}</h3>
@@ -326,7 +334,8 @@ if (!seoTitle || !seoTitle.includes(stateData.name)) {
                     {city.population ? `${city.population.toLocaleString()} residents` : 'N/A'}
                   </p>
                 </a>
-              ))}
+                );
+              })}
             </div>
             
             <!-- View All Cities CTA -->

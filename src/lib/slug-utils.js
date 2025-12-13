@@ -424,3 +424,48 @@ export function generateCityNameVariations(cityName) {
   
   return [...new Set(variations)];
 }
+
+/**
+ * Convert a state name to a URL-safe slug
+ * Handles multi-word state names like "New York" → "new-york"
+ * Example: "New York" → "new-york", "North Carolina" → "north-carolina"
+ */
+export function createStateSlug(stateName) {
+  if (!stateName) return '';
+  
+  return stateName
+    // Handle accented characters
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // Remove diacritics
+    
+    // Handle special characters
+    .replace(/[''′]/g, '') // Remove various apostrophe types
+    .replace(/[""″]/g, '') // Remove various quote types
+    .replace(/[–—]/g, '-') // Convert various dashes to hyphens
+    .replace(/\./g, '') // Remove periods
+    .replace(/[^\w\s-]/g, '') // Remove all non-word chars except spaces and hyphens
+    
+    // Convert to lowercase and replace spaces with hyphens
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, '-')
+    
+    // Clean up multiple hyphens
+    .replace(/-+/g, '-')
+    .replace(/^-+|-+$/g, ''); // Remove leading/trailing hyphens
+}
+
+/**
+ * Convert a state slug back to a readable state name
+ * Example: "new-york" → "New York"
+ */
+export function slugToStateName(slug) {
+  if (!slug) return '';
+  
+  // Convert slug to title case with spaces
+  let stateName = slug
+    .replace(/-/g, ' ')
+    .replace(/\b\w/g, c => c.toUpperCase());
+  
+  return stateName;
+}

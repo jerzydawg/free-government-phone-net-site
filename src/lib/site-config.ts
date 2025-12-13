@@ -243,7 +243,35 @@ export function useSubdomains(): boolean {
 }
 
 /**
- * Parse subdomain to extract city and state
+ * Parse subdomain to extract state name
+ * Format: {state-name-slug}.free-government-phone.org
+ * Example: oregon.free-government-phone.org -> { state: 'oregon' }
+ * Example: new-york.free-government-phone.org -> { state: 'new-york' }
+ */
+export function parseStateSubdomain(hostname: string): { stateSlug: string } | null {
+  const domain = getDomain()
+  if (!useSubdomains()) return null
+  
+  // Remove port if present
+  const host = hostname.split(':')[0].toLowerCase()
+  
+  // Check if it's a subdomain of our domain
+  if (!host.endsWith(`.${domain}`)) return null
+  
+  // Extract subdomain part
+  const subdomain = host.replace(`.${domain}`, '')
+  
+  // Skip www and empty subdomains
+  if (subdomain === 'www' || subdomain === '') return null
+  
+  // State subdomain is just the state name slug (can contain hyphens for multi-word states)
+  return {
+    stateSlug: subdomain
+  }
+}
+
+/**
+ * Parse subdomain to extract city and state (legacy format for backward compatibility)
  * Format: {city-slug}-{state-abbr}.free-government-phone.org
  * Example: wayne-mi.free-government-phone.org -> { city: 'wayne', state: 'mi' }
  */
@@ -282,27 +310,39 @@ export function parseSubdomain(hostname: string): { city: string; state: string 
 
 /**
  * Generate subdomain URL for a state
- * Format: https://{state-abbr}.free-government-phone.org/
+ * Format: https://{state-name-slug}.free-government-phone.org/
+ * Example: https://oregon.free-government-phone.org/
+ * Example: https://new-york.free-government-phone.org/
  */
-export function getStateSubdomainURL(stateAbbr: string): string {
+export function getStateSubdomainURL(stateNameSlug: string): string {
   const domain = getDomain()
   if (!useSubdomains()) {
-    // Fallback to path-based URL
-    return `https://${domain}/${stateAbbr.toLowerCase()}/`
+    // Fallback to path-based URL (would need state abbreviation lookup)
+    return `https://${domain}/${stateNameSlug}/`
   }
-  return `https://${stateAbbr.toLowerCase()}.${domain}/`
+  return `https://${stateNameSlug}.${domain}/`
 }
 
 /**
- * Generate subdomain URL for a city
- * Format: https://{city-slug}-{state-abbr}.free-government-phone.org/
+ * Generate URL for a city page in new format
+ * Format: https://{state-name-slug}.free-government-phone.org/{city-slug}-{state-abbr}.php
+ * Example: https://oregon.free-government-phone.org/salem-or.php
+ * Example: https://california.free-government-phone.org/los-angeles-ca.php
  */
-export function getCitySubdomainURL(citySlug: string, stateAbbr: string): string {
+export function getCitySubdomainURL(citySlug: string, stateAbbr: string, stateNameSlug?: string): string {
   const domain = getDomain()
   if (!useSubdomains()) {
     // Fallback to path-based URL
     return `https://${domain}/${stateAbbr.toLowerCase()}/${citySlug}/`
   }
+  
+  // If stateNameSlug is provided, use it; otherwise try to construct from stateAbbr
+  // Note: In practice, stateNameSlug should always be provided for the new format
+  if (stateNameSlug) {
+    return `https://${stateNameSlug}.${domain}/${citySlug}-${stateAbbr.toLowerCase()}.php`
+  }
+  
+  // Legacy fallback (shouldn't be used in new format)
   return `https://${citySlug}-${stateAbbr.toLowerCase()}.${domain}/`
 }
 

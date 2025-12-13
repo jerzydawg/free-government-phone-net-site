@@ -5,7 +5,7 @@ import RelatedCities from '../../components/RelatedCities.astro';
 import SimilarCities from '../../components/SimilarCities.astro';
 import RelatedContent from '../../components/RelatedContent.astro';
 import { supabase } from '../../lib/supabase';
-import { createCitySlug, slugToCityName, generateCityNameVariationsForLookup } from '../../lib/slug-utils.js';
+import { createCitySlug, slugToCityName, generateCityNameVariationsForLookup, createStateSlug } from '../../lib/slug-utils.js';
 // SINGLE SOURCE: All city content variations from one file
 import { 
   getCityContentVariations,
@@ -263,14 +263,12 @@ if (getMetaVariations) {
   }
 }
 
-// Ensure canonical URL has trailing slash
+// Ensure canonical URL uses new format: {state-name}.domain.com/{city}-{state-abbr}.php
 const citySlug = createCitySlug(cityName);
-// Detect if this page is being accessed via subdomain
-const hostname = Astro.request.headers.get('host') || '';
-const isSubdomainAccess = useSubdomains() && parseSubdomain(hostname) !== null;
-// Use subdomain URL if subdomain mode is enabled, otherwise use path-based URL
+const stateNameSlug = createStateSlug(stateName);
+// Use new URL format: {state-name-slug}.domain.com/{city-slug}-{state-abbr}.php
 const canonicalUrl = useSubdomains() 
-  ? new URL(getCitySubdomainURL(citySlug, stateAbbr.toLowerCase()))
+  ? new URL(getCitySubdomainURL(citySlug, stateAbbr.toLowerCase(), stateNameSlug))
   : new URL(`/${stateAbbr.toLowerCase()}/${citySlug}/`, SITE_URL);
 
 // Enhanced structured data with city-specific information

@@ -18,7 +18,7 @@ const designDNA = getDesignDNA();
 const domain = getDomain();
 
 // Import slug utility
-import { createCitySlug } from '../lib/slug-utils.js';
+import { createCitySlug, createStateSlug } from '../lib/slug-utils.js';
 import { getSimilarCitiesTitle, getViewProgramsText, getExploreAllStatesText } from '../lib/microcopy-variations';
 
 // Get microcopy variations
@@ -52,8 +52,9 @@ if (filteredCities.length === 0) {
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8" style={`color: ${designDNA.colors.text};`}>
         {filteredCities.map((city) => {
           const citySlug = createCitySlug(city.name);
+          const stateNameSlug = createStateSlug(city.state_name);
           const cityUrl = useSubdomains()
-            ? getCitySubdomainURL(citySlug, city.state_abbr.toLowerCase())
+            ? getCitySubdomainURL(citySlug, city.state_abbr.toLowerCase(), stateNameSlug)
             : `/${city.state_abbr.toLowerCase()}/${citySlug}/`;
           return (
           <a 
