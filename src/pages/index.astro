@@ -22,9 +22,13 @@ const stateSubdomainInfo = useSubdomains() ? parseStateSubdomain(hostname) : nul
 const subdomainPart = hostname.split('.')[0];
 const isStateAbbrSubdomain = subdomainPart.length === 2 && /^[a-z]{2}$/.test(subdomainPart);
 
-// If subdomain detected, use Astro.rewrite() to render the city/state page
+// If subdomain detected AND path is root (/), use Astro.rewrite() to render the city/state page
 // This keeps the clean subdomain URL (wayne-nj.domain.com/ or oregon.domain.com/) while rendering the full page content
-if (useSubdomains() && (subdomainInfo || isStateAbbrSubdomain || stateSubdomainInfo)) {
+// IMPORTANT: Only handle root path here - let [...all].astro handle other paths like {city}-{state}.php
+const urlPath = Astro.url.pathname;
+const isRootPath = urlPath === '/' || urlPath === '';
+
+if (useSubdomains() && isRootPath && (subdomainInfo || isStateAbbrSubdomain || stateSubdomainInfo)) {
   if (subdomainInfo) {
     // City subdomain (legacy): wayne-nj.domain.com/ -> rewrite to /nj/wayne/
     const rewritePath = `/${subdomainInfo.state}/${subdomainInfo.city}/`;
