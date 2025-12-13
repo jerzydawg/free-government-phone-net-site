@@ -21,19 +21,10 @@ const designDNA = getDesignDNA();
 if (useSubdomains()) {
   const hostname = Astro.request.headers.get('host') || '';
   const subdomainInfo = parseSubdomain(hostname);
-  const { state } = Astro.params;
 
   if (!subdomainInfo) {
     // Direct path access without subdomain - block it
     return Astro.redirect('/404', 404);
-  }
-
-  // If on state subdomain with redundant /state/ path, redirect to clean subdomain
-  // e.g., pennsylvania.domain.com/pa/ → pennsylvania.domain.com/
-  if (state && subdomainInfo) {
-    const stateAbbr = state.toUpperCase();
-    const correctURL = getStateSubdomainURL(stateAbbr);
-    return Astro.redirect(correctURL, 301); // Permanent redirect to correct format
   }
 }
 

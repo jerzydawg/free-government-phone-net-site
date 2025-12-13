@@ -23,20 +23,10 @@ export const prerender = false;
 if (useSubdomains()) {
   const hostname = Astro.request.headers.get('host') || '';
   const subdomainInfo = parseSubdomain(hostname);
-  const { state, city } = Astro.params;
 
   if (!subdomainInfo) {
     // Direct path access without subdomain - block it
     return Astro.redirect('/404', 404);
-  }
-
-  // If on state subdomain, redirect old /state/city/ pattern to .php format
-  // e.g., pennsylvania.domain.com/pa/wilkes-barre/ → pennsylvania.domain.com/wilkes-barre-pa.php
-  if (state && city) {
-    const stateAbbr = state.toUpperCase();
-    const citySlug = city.toLowerCase();
-    const correctURL = getCitySubdomainURL(citySlug, stateAbbr);
-    return Astro.redirect(correctURL, 301); // Permanent redirect to correct format
   }
 }
 
