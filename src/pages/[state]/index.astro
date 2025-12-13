@@ -55,7 +55,7 @@ if (!state) {
 }
 
 // Initialize variables
-let stateData = null;
+let stateData: any = null;
 let cities: any[] = [];
 let seoTitle = '';
 let seoDescription = '';
@@ -69,41 +69,31 @@ try {
     return Astro.redirect('/404');
   }
 
-  // OPTIMIZED: Single query with JOIN to get state + cities together
-  const { data: stateWithCities, error: queryError } = await supabase
+  // Query 1: Get state data
+  const { data: stateResult, error: stateError } = await supabase
     .from('states')
-    .select(`
-      id,
-      name,
-      abbreviation,
-      region,
-      cities (
-        id,
-        name,
-        population,
-        county
-      )
-    `)
+    .select('id, name, abbreviation, region')
     .eq('abbreviation', stateUpper)
     .maybeSingle();
 
-  if (queryError || !stateWithCities) {
-    if (queryError) {
-      console.error('Supabase error fetching state data:', queryError);
+  if (stateError || !stateResult) {
+    if (stateError) {
+      console.error('Supabase error fetching state data:', stateError);
     }
     return Astro.redirect('/404');
   }
 
-  // Extract state data
-  stateData = {
-    id: stateWithCities.id,
-    name: stateWithCities.name,
-    abbreviation: stateWithCities.abbreviation,
-    region: stateWithCities.region
-  };
+  stateData = stateResult;
 
-  // Process cities from the JOIN result - sort by population and limit to 20
-  if (stateWithCities.cities && Array.isArray(stateWithCities.cities)) {
+  // Query 2: Get cities for this state (parallel-safe, runs after state is found)
+  const { data: citiesData, error: citiesError } = await supabase
+    .from('cities')
+    .select('id, name, population, county')
+    .eq('state_id', stateData.id)
+    .order('population', { ascending: false })
+    .limit(25);
+
+  if (!citiesError && citiesData) {
     // Known incorrect mappings to filter out
     const incorrectMappings: Record<string, string[]> = {
       'GA': ['Houston', 'Dallas', 'Austin', 'San Antonio', 'Fort Worth', 'Arlington', 'Plano', 'Lubbock', 'Laredo', 'Amarillo'],
@@ -114,10 +104,8 @@ try {
     };
 
     const incorrectCitiesForState = incorrectMappings[stateData.abbreviation] || [];
-
-    cities = stateWithCities.cities
+    cities = citiesData
       .filter((city: any) => !incorrectCitiesForState.includes(city.name))
-      .sort((a: any, b: any) => (b.population || 0) - (a.population || 0))
       .slice(0, 20);
   }
 
