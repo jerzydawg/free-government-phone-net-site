@@ -7,7 +7,7 @@ import RelatedContent from '../../components/RelatedContent.astro';
 import { supabase } from '../../lib/supabase';
 import { createCitySlug, slugToCityName, generateCityNameVariationsForLookup } from '../../lib/slug-utils.js';
 // SINGLE SOURCE: All city content variations from one file
-import { 
+import {
   getCityContentVariations,
   getCityStats,
   getCityFacts,
@@ -18,6 +18,19 @@ import { getSiteURL, getDomain, getDesignDNA, getKeywordId, getSiteName, useSubd
 import { loadKeywordVariations } from '../../lib/variations/shared/keyword-loader';
 
 export const prerender = false;
+
+// SECURITY: Block direct path access to /state/city/ routes when subdomain mode is enabled
+// City pages should ONLY be accessible via .php files on state subdomains
+// e.g., kentucky.domain.com/paducah-ky.php NOT domain.com/ky/paducah/
+if (useSubdomains()) {
+  const hostname = Astro.request.headers.get('host') || '';
+  const subdomainInfo = parseSubdomain(hostname);
+
+  // If no valid state subdomain, this is direct path access - block it
+  if (!subdomainInfo) {
+    return Astro.redirect('/404', 404);
+  }
+}
 
 // Get Design DNA for dynamic colors
 const designDNA = getDesignDNA();

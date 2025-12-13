@@ -7,7 +7,7 @@ import { createCitySlug } from '../../lib/slug-utils.js';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import RegionalStates from '../../components/RegionalStates.astro';
 import RelatedContent from '../../components/RelatedContent.astro';
-import { getSiteURL, getDomain, getKeywordId, getSiteName, getDesignDNA, useSubdomains, getStateSubdomainURL } from '../../lib/site-config';
+import { getSiteURL, getDomain, getKeywordId, getSiteName, getDesignDNA, useSubdomains, getStateSubdomainURL, parseSubdomain } from '../../lib/site-config';
 import { getStateContentVariations } from '../../lib/state-content-variations';
 import { loadKeywordVariations } from '../../lib/variations/shared/keyword-loader';
 
@@ -16,6 +16,19 @@ const DOMAIN = getDomain();
 const SITE_NAME = getSiteName();
 const keywordId = getKeywordId(); // Already has fallback in getKeywordId() function
 const designDNA = getDesignDNA();
+
+// SECURITY: Block direct path access to /state/ routes when subdomain mode is enabled
+// State pages should ONLY be accessible via state subdomains (e.g., kentucky.domain.com)
+// NOT via direct paths (e.g., domain.com/ky/)
+if (useSubdomains()) {
+  const hostname = Astro.request.headers.get('host') || '';
+  const subdomainInfo = parseSubdomain(hostname);
+
+  // If no valid state subdomain, this is direct path access - block it
+  if (!subdomainInfo) {
+    return Astro.redirect('/404', 404);
+  }
+}
 
 // Load keyword-specific variations for state pages with error handling
 let getH3Variation: any = null;

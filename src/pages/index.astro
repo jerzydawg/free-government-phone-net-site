@@ -18,13 +18,29 @@ export const prerender = false;
 // NEW: Subdomains are state-only (e.g., kentucky.domain.com)
 // City pages are accessed via .php files under state subdomains
 const hostname = Astro.request.headers.get('host') || '';
-const subdomainInfo = useSubdomains() ? parseSubdomain(hostname) : null;
+const domain = getDomain();
 
-// If state subdomain detected, rewrite to state page
-// State subdomain: kentucky.domain.com/ -> rewrite to /ky/
-if (useSubdomains() && subdomainInfo) {
-  const rewritePath = `/${subdomainInfo.stateAbbr.toLowerCase()}/`;
-  return Astro.rewrite(rewritePath);
+// IMPORTANT: Block invalid subdomains
+// Only allow: www, empty (main domain), or valid state names
+if (useSubdomains() && hostname) {
+  const host = hostname.split(':')[0].toLowerCase();
+
+  // Check if it's a subdomain of our domain
+  if (host.endsWith(`.${domain}`) && host !== `www.${domain}` && host !== domain) {
+    const subdomain = host.replace(`.${domain}`, '');
+
+    // Try to parse as state subdomain
+    const subdomainInfo = parseSubdomain(hostname);
+
+    if (subdomainInfo) {
+      // Valid state subdomain - rewrite to state page
+      const rewritePath = `/${subdomainInfo.stateAbbr.toLowerCase()}/`;
+      return Astro.rewrite(rewritePath);
+    } else {
+      // Invalid subdomain (like boston-ma, etc.) - return 404
+      return Astro.redirect('/404', 404);
+    }
+  }
 }
 
 // Get site configuration
@@ -32,7 +48,6 @@ const siteConfig = getSiteConfig();
 const designDNA = getDesignDNA();
 const siteName = getSiteName();
 const keyword = getKeyword();
-const domain = getDomain();
 const siteURL = getSiteURL();
 const keywordId = getKeywordId(); // Already has fallback in getKeywordId() function
 const canonicalURL = `${siteURL}/`;

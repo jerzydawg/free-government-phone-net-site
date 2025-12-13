@@ -1,56 +1,77 @@
 ---
 export const prerender = false;
-import Layout from '../layouts/Layout.astro';
+import { getDesignDNA, getSiteURL, getSiteName, useSubdomains, getCitySubdomainURL, getStateSubdomainURL } from '../lib/site-config';
 import { createClient } from '../lib/supabase';
-import { getDesignDNA, getSiteURL, getSiteName } from '../lib/site-config';
-const designDNA = getDesignDNA();
+
 const siteURL = getSiteURL();
 const siteName = getSiteName();
-
-const title = `Redirecting... | ${siteName}`;
-const description = `Redirecting to the correct page.`;
-const canonicalURL = `${siteURL}/`;
 
 // Get the full path from URL params
 const { all } = Astro.params;
 const pathSegments = all?.split('/').filter(Boolean) || [];
 
-// Only handle city routes, not the main site
-if (pathSegments.length === 1 && pathSegments[0] !== '') {
-  const citySlug = pathSegments[0];
-  const cityName = citySlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-  
+// IMPORTANT: This catch-all handles legacy URL patterns and invalid paths
+// All valid pages should be served by their specific routes
+
+// If subdomain mode is enabled, redirect old path-based URLs to new subdomain format
+if (useSubdomains() && pathSegments.length > 0) {
   try {
     const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
     const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
-    
+
     if (supabaseUrl && supabaseKey) {
       const supabase = createClient(supabaseUrl, supabaseKey);
-      
-      // Try to find the city in the database
-      const { data: cityData, error } = await supabase
-        .from('cities')
-        .select('*,states(abbreviation)')
-        .eq('name', cityName)
-        .order('population', { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      
-      if (cityData && cityData.states?.abbreviation) {
-        // Redirect to the proper state/city format
-        const stateSlug = cityData.states.abbreviation.toLowerCase();
-        const properCitySlug = cityData.name.toLowerCase().replace(/\s+/g, '-');
-        return Astro.redirect(`/${stateSlug}/${properCitySlug}/`);
+
+      // Handle /city-slug pattern (single segment)
+      if (pathSegments.length === 1) {
+        const citySlug = pathSegments[0];
+        const cityName = citySlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+
+        const { data: cityData } = await supabase
+          .from('cities')
+          .select('*,states(abbreviation,name)')
+          .eq('name', cityName)
+          .order('population', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (cityData && cityData.states?.abbreviation) {
+          // Redirect to new .php format on state subdomain
+          const newURL = getCitySubdomainURL(citySlug, cityData.states.abbreviation);
+          return Astro.redirect(newURL, 301); // Permanent redirect
+        }
+      }
+
+      // Handle /state/city pattern (two segments)
+      if (pathSegments.length === 2) {
+        const [stateSlug, citySlug] = pathSegments;
+        const stateAbbr = stateSlug.toUpperCase();
+
+        // Redirect to new .php format on state subdomain
+        const newURL = getCitySubdomainURL(citySlug, stateAbbr);
+        return Astro.redirect(newURL, 301); // Permanent redirect
+      }
+
+      // Handle /state pattern (single segment that might be a state)
+      const { data: stateData } = await supabase
+        .from('states')
+        .select('abbreviation,name')
+        .eq('abbreviation', pathSegments[0].toUpperCase())
+        .single();
+
+      if (stateData) {
+        // Redirect to state subdomain
+        const newURL = getStateSubdomainURL(stateData.abbreviation);
+        return Astro.redirect(newURL, 301); // Permanent redirect
       }
     }
   } catch (error) {
-    console.error('Error looking up city:', error);
+    console.error('Error in catch-all redirect:', error);
   }
 }
 
-// If we get here, it's not a recognized city or there was an error
-// Redirect to 404
-return Astro.redirect('/404');
+// If we get here, it's not a recognized pattern - redirect to 404
+return Astro.redirect('/404', 404);
 ---
 
 <!-- This page should never render as it always redirects -->
