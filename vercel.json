@@ -10,17 +10,6 @@
       ],
       "destination": "https://free-government-phone.net/:path*",
       "permanent": true
-    },
-    {
-      "source": "/:state([a-z]{2})/:city([a-z0-9-]+)",
-      "has": [
-        {
-          "type": "host",
-          "value": ":stateSlug.free-government-phone.net"
-        }
-      ],
-      "destination": "https://:stateSlug.free-government-phone.net/:city-:state.php",
-      "permanent": true
     }
   ]
 }
