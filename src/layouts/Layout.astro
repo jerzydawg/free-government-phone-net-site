@@ -183,7 +183,7 @@ const currentPath = Astro.url.pathname;
           </button>
           
           <!-- Logo -->
-          <a href="/" class="flex items-center">
+          <a href={siteURL} class="flex items-center">
             <span class="text-gray-900 font-bold ">{siteName}</span>
           </a>
         </div>
@@ -196,7 +196,7 @@ const currentPath = Astro.url.pathname;
         <div class="flex items-center justify-between h-16">
           <!-- Logo -->
           <div class="flex items-center">
-            <a href="/" class="flex items-center">
+            <a href={siteURL} class="flex items-center">
               <div class="text-xl font-bold text-gray-900">{siteName}</div>
             </a>
           </div>
