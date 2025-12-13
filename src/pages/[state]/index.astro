@@ -17,16 +17,23 @@ const SITE_NAME = getSiteName();
 const keywordId = getKeywordId(); // Already has fallback in getKeywordId() function
 const designDNA = getDesignDNA();
 
-// SECURITY: Block direct path access to /state/ routes when subdomain mode is enabled
-// State pages should ONLY be accessible via state subdomains (e.g., kentucky.domain.com)
-// NOT via direct paths (e.g., domain.com/ky/)
+// SECURITY: Block incorrect routing patterns when subdomain mode is enabled
 if (useSubdomains()) {
   const hostname = Astro.request.headers.get('host') || '';
   const subdomainInfo = parseSubdomain(hostname);
+  const { state } = Astro.params;
 
-  // If no valid state subdomain, this is direct path access - block it
   if (!subdomainInfo) {
+    // Direct path access without subdomain - block it
     return Astro.redirect('/404', 404);
+  }
+
+  // If on state subdomain with redundant /state/ path, redirect to clean subdomain
+  // e.g., pennsylvania.domain.com/pa/ → pennsylvania.domain.com/
+  if (state && subdomainInfo) {
+    const stateAbbr = state.toUpperCase();
+    const correctURL = getStateSubdomainURL(stateAbbr);
+    return Astro.redirect(correctURL, 301); // Permanent redirect to correct format
   }
 }
 
