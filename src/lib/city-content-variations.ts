@@ -1990,7 +1990,7 @@ export interface NavVariations {
 }
 
 // Navigation item label variations - synonyms for each page
-const NAV_HOME_LABELS = ['Home', 'Main', 'Start', 'Homepage', 'Welcome', 'Begin', 'Front Page', 'Landing'];
+const NAV_HOME_LABELS = ['Home', 'Main', 'Start', 'Homepage', 'Welcome', 'Begin', 'Front Page'];
 const NAV_PROGRAMS_LABELS = ['View Programs', 'Programs', 'Our Programs', 'Available Programs', 'Phone Programs', 'Services', 'Offerings', 'Options'];
 const NAV_ELIGIBILITY_LABELS = ['Eligibility', 'Check Eligibility', 'Qualify', 'Am I Eligible?', 'Requirements', 'Who Qualifies', 'Qualification', 'See If You Qualify'];
 const NAV_PROVIDERS_LABELS = ['Providers', 'Phone Providers', 'Carriers', 'Service Providers', 'Companies', 'Partners', 'Networks', 'Wireless Carriers'];

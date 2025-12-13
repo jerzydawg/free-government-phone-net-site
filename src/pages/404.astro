@@ -68,7 +68,7 @@ const structuredData = {
   <nav class="bg-gray-50 py-3 px-4">
     <div class="max-w-6xl mx-auto">
       <ol class="flex items-center space-x-2 text-sm">
-        <li><a href="/" class="text-[var(--color-primary)] hover:underline">Home</a></li>
+        <li><a href={siteURL} class="text-[var(--color-primary)] hover:underline">Home</a></li>
         <li class="text-gray-400">/</li>
         <li class="text-gray-600">Page Not Found</li>
       </ol>
@@ -79,7 +79,7 @@ const structuredData = {
     <!-- Error Message Section -->
     <section class="text-center mb-12">
       <div class="mb-8">
-        <h1 class="text-5xl font-bold text-gray-800 mb-4">Free Government Phone</h1>
+        <a href={siteURL}><h1 class="text-5xl font-bold text-gray-800 mb-4 cursor-pointer hover:text-blue-600">Free Government Phone</h1></a>
         <div class="text-8xl font-bold text-gray-300 mb-4">404</div>
         <p class="text-xl text-gray-600 mb-6">Oops! The page you're searching for has wandered off.</p>
       </div>

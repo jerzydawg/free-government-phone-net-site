@@ -3,7 +3,7 @@
  * Browse by State Section
  * Grid of all 50 states
  */
-import { getDesignDNA, getKeyword, getDomain } from '../../lib/site-config';
+import { getDesignDNA, getKeyword, getDomain, useSubdomains, getStateSubdomainURL } from '../../lib/site-config';
 import { getStatesSectionVariations } from '../../lib/city-content-variations';
 
 const designDNA = getDesignDNA();
@@ -45,15 +45,20 @@ const allStates = [
     </div>
     
     <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 xl:grid-cols-12 gap-2 sm:gap-3 mb-8" style={`color: ${designDNA.colors.text};`}>
-      {allStates.map((state) => (
-        <a 
-          href={`/${state.abbr.toLowerCase()}/`}
-          class="state-btn group flex flex-col items-center justify-center p-3 bg-white rounded-lg transition-all duration-200 shadow-sm hover:shadow-md border border-gray-200" style={`color: ${designDNA.colors.text};`}
-          title={`${keyword} in ${state.name}`}
-        >
-          <span class="font-bold text-lg group-hover:scale-110 transition-transform" style={`color: ${designDNA.colors.text};`}>{state.abbr}</span>
-        </a>
-      ))}
+      {allStates.map((state) => {
+        const stateURL = useSubdomains()
+          ? getStateSubdomainURL(state.abbr)
+          : `/${state.abbr.toLowerCase()}/`;
+        return (
+          <a
+            href={stateURL}
+            class="state-btn group flex flex-col items-center justify-center p-3 bg-white rounded-lg transition-all duration-200 shadow-sm hover:shadow-md border border-gray-200" style={`color: ${designDNA.colors.text};`}
+            title={`${keyword} in ${state.name}`}
+          >
+            <span class="font-bold text-lg group-hover:scale-110 transition-transform" style={`color: ${designDNA.colors.text};`}>{state.abbr}</span>
+          </a>
+        );
+      })}
     </div>
     
     <div class="text-center">
