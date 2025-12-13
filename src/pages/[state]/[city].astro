@@ -14,7 +14,7 @@ import {
   type CityData,
   type StateData
 } from '../../lib/city-content-variations';
-import { getSiteURL, getDomain, getDesignDNA, getKeywordId, getSiteName, useSubdomains, getCitySubdomainURL, parseSubdomain } from '../../lib/site-config';
+import { getSiteURL, getDomain, getDesignDNA, getKeywordId, getSiteName, useSubdomains, getCitySubdomainURL, getStateSubdomainURL, parseSubdomain } from '../../lib/site-config';
 import { loadKeywordVariations } from '../../lib/variations/shared/keyword-loader';
 
 export const prerender = false;
@@ -468,11 +468,18 @@ const howToSchema = {
   </section>
 
   <!-- Breadcrumbs with Schema -->
-  <Breadcrumbs items={[
-    { label: 'Home', href: '/' },
-    { label: stateName, href: `/${stateAbbr.toLowerCase()}/` },
-    { label: cityName }
-  ]} />
+  {(() => {
+    const stateBreadcrumbUrl = useSubdomains() 
+      ? getStateSubdomainURL(stateNameSlug).replace(/^https?:\/\/[^/]+/, '') || '/'
+      : `/${stateAbbr.toLowerCase()}/`;
+    return (
+      <Breadcrumbs items={[
+        { label: 'Home', href: '/' },
+        { label: stateName, href: stateBreadcrumbUrl },
+        { label: cityName }
+      ]} />
+    );
+  })()}
 
   <!-- Main Content -->
   <div class="container mx-auto px-4 py-8">

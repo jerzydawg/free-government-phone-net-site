@@ -1,7 +1,7 @@
 ---
 import { getDomain, getDesignDNA, useSubdomains, getCitySubdomainURL } from '../lib/site-config';
 import { getBrowseCitiesText } from '../lib/microcopy-variations';
-import { createCitySlug } from '../lib/slug-utils.js';
+import { createCitySlug, createStateSlug } from '../lib/slug-utils.js';
 
 export interface Props {
   program: 'lifeline' | 'acp' | 'both';
@@ -13,6 +13,17 @@ const { program, currentState, currentCity } = Astro.props;
 const domain = getDomain();
 const designDNA = getDesignDNA();
 const browseCitiesText = getBrowseCitiesText(domain);
+
+// State name mapping for URL generation
+const stateNameMap: Record<string, string> = {
+  'NY': 'New York',
+  'CA': 'California',
+  'IL': 'Illinois',
+  'TX': 'Texas',
+  'AZ': 'Arizona',
+  'PA': 'Pennsylvania',
+  'FL': 'Florida'
+};
 
 // Define major cities with program availability
 const programCities = {
@@ -84,8 +95,10 @@ const filteredCities = currentCity ?
       <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {filteredCities.slice(0, 12).map((city) => {
           const citySlug = createCitySlug(city.name);
+          const stateName = stateNameMap[city.state] || city.state;
+          const stateNameSlug = createStateSlug(stateName);
           const cityUrl = useSubdomains()
-            ? getCitySubdomainURL(citySlug, city.state.toLowerCase())
+            ? getCitySubdomainURL(citySlug, city.state.toLowerCase(), stateNameSlug)
             : `/${city.state.toLowerCase()}/${citySlug}/`;
           return (
           <a 

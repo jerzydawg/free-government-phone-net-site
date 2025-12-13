@@ -5,7 +5,7 @@
  */
 import { getDesignDNA, getSiteName, getKeyword, getDomain, useSubdomains, getCitySubdomainURL } from '../../lib/site-config';
 import { supabase } from '../../lib/supabase';
-import { createCitySlug } from '../../lib/slug-utils.js';
+import { createCitySlug, createStateSlug } from '../../lib/slug-utils.js';
 import { getMostPopularCitiesText, getExploreAllStatesText } from '../../lib/microcopy-variations';
 
 const designDNA = getDesignDNA();
@@ -15,13 +15,13 @@ const domain = getDomain();
 const mostPopularCitiesText = getMostPopularCitiesText(domain);
 const exploreAllCitiesText = getExploreAllStatesText(domain);
 
-// Fetch top 20 cities by population
-let popularCities: Array<{name: string; population: number; state_abbr: string}> = [];
+// Fetch top 20 cities by population with state names
+let popularCities: Array<{name: string; population: number; state_abbr: string; state_name: string}> = [];
 if (supabase) {
   try {
     const { data, error } = await supabase
       .from('cities')
-      .select('name, population, states(abbreviation)')
+      .select('name, population, states(abbreviation, name)')
       .order('population', { ascending: false })
       .limit(20);
     
@@ -31,7 +31,8 @@ if (supabase) {
       popularCities = data.map((city: any) => ({
         name: city.name,
         population: city.population,
-        state_abbr: city.states?.abbreviation || ''
+        state_abbr: city.states?.abbreviation || '',
+        state_name: city.states?.name || ''
       })).filter((c: any) => c.state_abbr);
     }
   } catch (e) {
@@ -58,8 +59,9 @@ if (supabase) {
       <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
         {popularCities.map((city) => {
           const citySlug = createCitySlug(city.name);
+          const stateNameSlug = city.state_name ? createStateSlug(city.state_name) : undefined;
           const cityUrl = useSubdomains()
-            ? getCitySubdomainURL(citySlug, city.state_abbr.toLowerCase())
+            ? getCitySubdomainURL(citySlug, city.state_abbr.toLowerCase(), stateNameSlug)
             : `/${city.state_abbr.toLowerCase()}/${citySlug}/`;
           return (
           <a 
