@@ -73,7 +73,8 @@ if (pathSegments.length === 2) {
 }
 
 // PRIORITY 2: Handle new format: {city}-{state}.php on state subdomain
-if (useSubdomains() && stateSubdomain && pathSegments.length === 1) {
+// Check for .php extension first, then extract city and state from URL
+if (useSubdomains() && pathSegments.length === 1) {
   const path = pathSegments[0];
   
   // Check if path matches {city}-{state}.php format
@@ -94,15 +95,30 @@ if (useSubdomains() && stateSubdomain && pathSegments.length === 1) {
           if (supabaseUrl && supabaseKey) {
             const supabase = createClient(supabaseUrl, supabaseKey);
             
-            // Look up state by subdomain name
-            const stateNameFromSlug = slugToStateName(stateSubdomain.stateSlug);
+            // First, look up state by abbreviation from URL
             const { data: stateData } = await supabase
               .from('states')
               .select('*')
-              .ilike('name', stateNameFromSlug)
+              .eq('abbreviation', stateAbbr.toUpperCase())
               .maybeSingle();
             
-            if (stateData && stateData.abbreviation.toLowerCase() === stateAbbr.toLowerCase()) {
+            // If we have a state subdomain, verify it matches the state abbreviation
+            if (stateSubdomain) {
+              const stateNameFromSlug = slugToStateName(stateSubdomain.stateSlug);
+              const { data: subdomainStateData } = await supabase
+                .from('states')
+                .select('*')
+                .ilike('name', stateNameFromSlug)
+                .maybeSingle();
+              
+              // Verify subdomain state matches URL state abbreviation
+              if (subdomainStateData && subdomainStateData.abbreviation.toLowerCase() !== stateAbbr.toLowerCase()) {
+                // State mismatch - invalid URL
+                return Astro.redirect('/404');
+              }
+            }
+            
+            if (stateData) {
               // Look up city
               const nameVariations = generateCityNameVariationsForLookup(citySlug);
               let cityData = null;
