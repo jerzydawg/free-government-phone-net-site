@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { supabase } from '../lib/supabase';
 import { getSiteURL, useSubdomains, getStateSubdomainURL } from '../lib/site-config';
+import { createStateSlug } from '../lib/slug-utils.js';
 import { getCitiesForSitemap, generateCitySitemapXML, shuffleStates, shuffleStaticPages } from '../lib/sitemap-utils';
 
 const URLS_PER_SITEMAP = 10000;
@@ -63,11 +64,11 @@ export const GET: APIRoute = async ({ params }) => {
 `;
     }
 
-    // Add state pages - use subdomain format if enabled (e.g., nj.free-government-phone.org)
+    // Add state pages - use subdomain format if enabled (e.g., oregon.free-government-phone.org)
     const useSubdomainMode = useSubdomains();
     for (const state of shuffledStates) {
       const stateUrl = useSubdomainMode 
-        ? getStateSubdomainURL(state.abbreviation.toLowerCase())
+        ? getStateSubdomainURL(createStateSlug(state.name))
         : `${SITE_URL}/${state.abbreviation.toLowerCase()}/`;
       xml += `  <url>
     <loc>${stateUrl}</loc>
@@ -100,7 +101,7 @@ export const GET: APIRoute = async ({ params }) => {
   
   try {
     const cities = await getCitiesForSitemap(offset, URLS_PER_SITEMAP);
-    const xml = generateCitySitemapXML(cities);
+    const xml = await generateCitySitemapXML(cities);
 
     return new Response(xml, {
       headers: {

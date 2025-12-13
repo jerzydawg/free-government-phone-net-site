@@ -135,7 +135,7 @@ export async function getCitiesForSitemap(offset: number, limit: number): Promis
  * Generate XML for city sitemap
  * Cities are shuffled based on domain to create unique sitemaps per site
  */
-export function generateCitySitemapXML(cities: Array<{ name: string; state_abbr: string }>): string {
+export async function generateCitySitemapXML(cities: Array<{ name: string; state_abbr: string }>): Promise<string> {
   const SITE_URL = getSiteURL();
   const domain = getDomain();
   const today = new Date().toISOString().split('T')[0];

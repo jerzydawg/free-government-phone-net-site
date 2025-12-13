@@ -2,7 +2,8 @@
 export const prerender = false;
 import Layout from '../layouts/Layout.astro';
 import { createClient } from '../lib/supabase';
-import { getDesignDNA, getSiteURL, getSiteName } from '../lib/site-config';
+import { getDesignDNA, getSiteURL, getSiteName, parseStateSubdomain, useSubdomains } from '../lib/site-config';
+import { createCitySlug, slugToStateName, generateCityNameVariationsForLookup, createStateSlug } from '../lib/slug-utils.js';
 const designDNA = getDesignDNA();
 const siteURL = getSiteURL();
 const siteName = getSiteName();
@@ -15,7 +16,74 @@ const canonicalURL = `${siteURL}/`;
 const { all } = Astro.params;
 const pathSegments = all?.split('/').filter(Boolean) || [];
 
-// Only handle city routes, not the main site
+// Check if this is a new format URL: {city}-{state}.php
+const hostname = Astro.request.headers.get('host') || '';
+const stateSubdomain = parseStateSubdomain(hostname);
+
+// Handle new format: {city}-{state}.php on state subdomain
+if (useSubdomains() && stateSubdomain && pathSegments.length === 1) {
+  const path = pathSegments[0];
+  
+  // Check if path matches {city}-{state}.php format
+  if (path.endsWith('.php')) {
+    const pathWithoutExt = path.replace(/\.php$/, '');
+    const lastHyphenIndex = pathWithoutExt.lastIndexOf('-');
+    
+    if (lastHyphenIndex > 0 && lastHyphenIndex < pathWithoutExt.length - 3) {
+      const citySlug = pathWithoutExt.substring(0, lastHyphenIndex);
+      const stateAbbr = pathWithoutExt.substring(lastHyphenIndex + 1);
+      
+      // Validate state abbreviation is 2 characters
+      if (stateAbbr.length === 2) {
+        try {
+          const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
+          const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+          
+          if (supabaseUrl && supabaseKey) {
+            const supabase = createClient(supabaseUrl, supabaseKey);
+            
+            // Look up state by subdomain name
+            const stateNameFromSlug = slugToStateName(stateSubdomain.stateSlug);
+            const { data: stateData } = await supabase
+              .from('states')
+              .select('*')
+              .ilike('name', stateNameFromSlug)
+              .maybeSingle();
+            
+            if (stateData && stateData.abbreviation.toLowerCase() === stateAbbr.toLowerCase()) {
+              // Look up city
+              const nameVariations = generateCityNameVariationsForLookup(citySlug);
+              let cityData = null;
+              
+              for (const cityName of nameVariations) {
+                const result = await supabase
+                  .from('cities')
+                  .select('*')
+                  .eq('state_id', stateData.id)
+                  .ilike('name', cityName)
+                  .maybeSingle();
+                
+                if (result.data && !result.error) {
+                  cityData = result.data;
+                  break;
+                }
+              }
+              
+              if (cityData) {
+                // Rewrite to the city page route
+                return Astro.rewrite(`/${stateData.abbreviation.toLowerCase()}/${createCitySlug(cityData.name)}/`);
+              }
+            }
+          }
+        } catch (error) {
+          console.error('Error handling new format URL:', error);
+        }
+      }
+    }
+  }
+}
+
+// Only handle city routes, not the main site (legacy format)
 if (pathSegments.length === 1 && pathSegments[0] !== '') {
   const citySlug = pathSegments[0];
   const cityName = citySlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
