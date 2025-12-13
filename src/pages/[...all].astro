@@ -2,8 +2,7 @@
 export const prerender = false;
 import Layout from '../layouts/Layout.astro';
 import { createClient } from '../lib/supabase';
-import { getDesignDNA, getSiteURL, getSiteName, parseStateSubdomain, useSubdomains } from '../lib/site-config';
-import { createCitySlug, slugToStateName, generateCityNameVariationsForLookup, createStateSlug } from '../lib/slug-utils.js';
+import { getDesignDNA, getSiteURL, getSiteName } from '../lib/site-config';
 const designDNA = getDesignDNA();
 const siteURL = getSiteURL();
 const siteName = getSiteName();
@@ -15,143 +14,41 @@ const canonicalURL = `${siteURL}/`;
 // Get the full path from URL params
 const { all } = Astro.params;
 const pathSegments = all?.split('/').filter(Boolean) || [];
-const hostname = Astro.request.headers.get('host') || '';
-const stateSubdomain = parseStateSubdomain(hostname);
 
-// PRIORITY 1: Handle old format /{state}/{city}/ - Redirect to new format
-if (pathSegments.length === 2) {
-  const stateAbbr = pathSegments[0];
-  const citySlug = pathSegments[1];
+// Only handle city routes, not the main site
+if (pathSegments.length === 1 && pathSegments[0] !== '') {
+  const citySlug = pathSegments[0];
+  const cityName = citySlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
   
-  // Validate state abbreviation format
-  if (stateAbbr.length === 2 && /^[a-z]{2}$/.test(stateAbbr)) {
-    try {
-      const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
-      const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
-      
-      if (supabaseUrl && supabaseKey) {
-        const supabase = createClient(supabaseUrl, supabaseKey);
-        
-        // Look up state
-        const { data: stateData } = await supabase
-          .from('states')
-          .select('*')
-          .eq('abbreviation', stateAbbr.toUpperCase())
-          .maybeSingle();
-        
-        if (stateData) {
-          // Look up city
-          const nameVariations = generateCityNameVariationsForLookup(citySlug);
-          let cityData = null;
-          
-          for (const cityName of nameVariations) {
-            const result = await supabase
-              .from('cities')
-              .select('*')
-              .eq('state_id', stateData.id)
-              .ilike('name', cityName)
-              .maybeSingle();
-            
-            if (result.data && !result.error) {
-              cityData = result.data;
-              break;
-            }
-          }
-          
-          if (cityData) {
-            // Redirect to new format: {city}-{state}.php
-            const stateNameSlug = createStateSlug(stateData.name);
-            const newUrl = `https://${stateNameSlug}.${hostname.split('.').slice(1).join('.')}/${createCitySlug(cityData.name)}-${stateAbbr.toLowerCase()}.php`;
-            return Astro.redirect(newUrl, 301);
-          }
-        }
-      }
-    } catch (error) {
-      console.error('Error redirecting old format URL:', error);
-    }
-  }
-}
-
-// PRIORITY 2: Handle new format: {city}-{state}.php on state subdomain
-// Check for .php extension first, then extract city and state from URL
-if (useSubdomains() && pathSegments.length === 1) {
-  const path = pathSegments[0];
-  
-  // Check if path matches {city}-{state}.php format
-  if (path.endsWith('.php')) {
-    const pathWithoutExt = path.replace(/\.php$/, '');
-    const lastHyphenIndex = pathWithoutExt.lastIndexOf('-');
+  try {
+    const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
+    const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
     
-    if (lastHyphenIndex > 0 && lastHyphenIndex < pathWithoutExt.length - 3) {
-      const citySlug = pathWithoutExt.substring(0, lastHyphenIndex);
-      const stateAbbr = pathWithoutExt.substring(lastHyphenIndex + 1);
+    if (supabaseUrl && supabaseKey) {
+      const supabase = createClient(supabaseUrl, supabaseKey);
       
-      // Validate state abbreviation is 2 characters
-      if (stateAbbr.length === 2 && /^[a-z]{2}$/.test(stateAbbr)) {
-        try {
-          const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
-          const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
-          
-          if (supabaseUrl && supabaseKey) {
-            const supabase = createClient(supabaseUrl, supabaseKey);
-            
-            // First, look up state by abbreviation from URL
-            const { data: stateData } = await supabase
-              .from('states')
-              .select('*')
-              .eq('abbreviation', stateAbbr.toUpperCase())
-              .maybeSingle();
-            
-            // If we have a state subdomain, verify it matches the state abbreviation
-            if (stateSubdomain) {
-              const stateNameFromSlug = slugToStateName(stateSubdomain.stateSlug);
-              const { data: subdomainStateData } = await supabase
-                .from('states')
-                .select('*')
-                .ilike('name', stateNameFromSlug)
-                .maybeSingle();
-              
-              // Verify subdomain state matches URL state abbreviation
-              if (subdomainStateData && subdomainStateData.abbreviation.toLowerCase() !== stateAbbr.toLowerCase()) {
-                // State mismatch - invalid URL
-                return Astro.redirect('/404');
-              }
-            }
-            
-            if (stateData) {
-              // Look up city
-              const nameVariations = generateCityNameVariationsForLookup(citySlug);
-              let cityData = null;
-              
-              for (const cityName of nameVariations) {
-                const result = await supabase
-                  .from('cities')
-                  .select('*')
-                  .eq('state_id', stateData.id)
-                  .ilike('name', cityName)
-                  .maybeSingle();
-                
-                if (result.data && !result.error) {
-                  cityData = result.data;
-                  break;
-                }
-              }
-              
-              if (cityData) {
-                // Rewrite to the city page route (internal rewrite, keeps URL as .php)
-                return Astro.rewrite(`/${stateData.abbreviation.toLowerCase()}/${createCitySlug(cityData.name)}/`);
-              }
-            }
-          }
-        } catch (error) {
-          console.error('Error handling new format URL:', error);
-        }
+      // Try to find the city in the database
+      const { data: cityData, error } = await supabase
+        .from('cities')
+        .select('*,states(abbreviation)')
+        .eq('name', cityName)
+        .order('population', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      
+      if (cityData && cityData.states?.abbreviation) {
+        // Redirect to the proper state/city format
+        const stateSlug = cityData.states.abbreviation.toLowerCase();
+        const properCitySlug = cityData.name.toLowerCase().replace(/\s+/g, '-');
+        return Astro.redirect(`/${stateSlug}/${properCitySlug}/`);
       }
     }
+  } catch (error) {
+    console.error('Error looking up city:', error);
   }
 }
 
-// If we get here, it's not a recognized route
+// If we get here, it's not a recognized city or there was an error
 // Redirect to 404
 return Astro.redirect('/404');
 ---

@@ -2,8 +2,10 @@
   "domain": "free-government-phone.net",
   "siteName": "Free Government Phone",
   "keyword": "Free Government Phone",
+  "keywordId": "free-government-phone",
   "ownerEmail": "cloudmaster2497@gmail.com",
   "designStyle": "advanced",
+  "useSubdomains": true,
   "designDNA": {
     "colors": {
       "primary": "#DC2626",

@@ -1,6 +1,6 @@
 // Simplified middleware - only handles domain validation and www redirect
 // Subdomain routing is handled by index.astro using Astro.rewrite()
-import { getDomain, useSubdomains, parseSubdomain, parseStateSubdomain } from './lib/site-config';
+import { getDomain, useSubdomains, parseSubdomain } from './lib/site-config';
 
 export const onRequest = async (context: any, next: any) => {
   const url = new URL(context.request.url);
@@ -23,39 +23,39 @@ export const onRequest = async (context: any, next: any) => {
 
   // If subdomains are enabled, validate subdomain format
   if (useSubdomains() && isSubdomain) {
-    const subdomainInfo = parseSubdomain(host); // Legacy format: city-state
-    const stateSubdomainInfo = parseStateSubdomain(host); // New format: state-name
-    
-    const subdomainPart = host.split('.')[0];
-    
-    // Check if it's a state subdomain (2-letter abbreviation, e.g., "nj") - legacy
-    const isStateAbbrSubdomain = subdomainPart.length === 2 && /^[a-z]{2}$/.test(subdomainPart);
-    
-    // Check if it's a state name subdomain (e.g., "oregon", "new-york")
-    const isStateNameSubdomain = stateSubdomainInfo !== null;
-    
-    // Check if this is an internal rewrite or new format path
-    // Legacy: /{state}/{city}/ or /{state}/
-    // New: /{city}-{state}.php
-    const isLegacyPath = url.pathname.match(/^\/([a-z]{2})\/?$/) || 
-                         url.pathname.match(/^\/([a-z]{2})\/([a-z0-9-]+)\/?$/);
-    const isNewFormatPath = url.pathname.match(/^\/([a-z0-9-]+)-([a-z]{2})\.php$/);
-    
-    // If it's a valid subdomain (legacy city-state or new state-name format)
-    if (subdomainInfo || isStateAbbrSubdomain || isStateNameSubdomain) {
-      // Allow internal rewrites and new format paths to pass through
-      if (isLegacyPath || isNewFormatPath) {
+    const subdomainInfo = parseSubdomain(host);
+
+    // Check if this is a valid state subdomain
+    if (subdomainInfo) {
+      // Check if this is an internal rewrite (Astro.rewrite() from index.astro or .php routes)
+      // These paths are state/city paths that should be allowed through
+      const isInternalRewrite = url.pathname.match(/^\/([a-z]{2})\/?$/) ||
+                                url.pathname.match(/^\/([a-z]{2})\/([a-z0-9-]+)\/?$/);
+
+      // Check if this is a .php city page (e.g., /paducah-ky.php)
+      const isPhpCityPage = url.pathname.match(/^\/([a-z0-9-]+)-([a-z]{2})\.php$/);
+
+      // Allow internal rewrites and .php city pages
+      if (isInternalRewrite || isPhpCityPage) {
         return next();
       }
-      
-      // Redirect any other path to root (keeps URLs clean)
-      if (url.pathname !== '/') {
-        const subdomainRoot = `https://${host}/`;
-        return context.redirect(subdomainRoot, 301);
+
+      // Allow root path (homepage rewrite will handle)
+      if (url.pathname === '/') {
+        return next();
       }
-      
-      // Valid subdomain at root - allow through
-      return next();
+
+      // Allow static pages (no extension, not state/city format)
+      const isStaticPage = !url.pathname.includes('.') &&
+                           !url.pathname.match(/^\/([a-z]{2})\/?/) &&
+                           !url.pathname.match(/^\/([a-z]{2})\/([a-z0-9-]+)/);
+      if (isStaticPage) {
+        return next();
+      }
+
+      // Redirect any other path to root (keeps URLs clean)
+      const subdomainRoot = `https://${host}/`;
+      return context.redirect(subdomainRoot, 301);
     }
     // Invalid subdomain - let route handler return 404
   }

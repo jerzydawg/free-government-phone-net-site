@@ -5,7 +5,7 @@ import RelatedCities from '../../components/RelatedCities.astro';
 import SimilarCities from '../../components/SimilarCities.astro';
 import RelatedContent from '../../components/RelatedContent.astro';
 import { supabase } from '../../lib/supabase';
-import { createCitySlug, slugToCityName, generateCityNameVariationsForLookup, createStateSlug } from '../../lib/slug-utils.js';
+import { createCitySlug, slugToCityName, generateCityNameVariationsForLookup } from '../../lib/slug-utils.js';
 // SINGLE SOURCE: All city content variations from one file
 import { 
   getCityContentVariations,
@@ -14,7 +14,7 @@ import {
   type CityData,
   type StateData
 } from '../../lib/city-content-variations';
-import { getSiteURL, getDomain, getDesignDNA, getKeywordId, getSiteName, useSubdomains, getCitySubdomainURL, getStateSubdomainURL, parseSubdomain } from '../../lib/site-config';
+import { getSiteURL, getDomain, getDesignDNA, getKeywordId, getSiteName, useSubdomains, getCitySubdomainURL, parseSubdomain } from '../../lib/site-config';
 import { loadKeywordVariations } from '../../lib/variations/shared/keyword-loader';
 
 export const prerender = false;
@@ -263,12 +263,14 @@ if (getMetaVariations) {
   }
 }
 
-// Ensure canonical URL uses new format: {state-name}.domain.com/{city}-{state-abbr}.php
+// Ensure canonical URL has trailing slash
 const citySlug = createCitySlug(cityName);
-const stateNameSlug = createStateSlug(stateName);
-// Use new URL format: {state-name-slug}.domain.com/{city-slug}-{state-abbr}.php
+// Detect if this page is being accessed via subdomain
+const hostname = Astro.request.headers.get('host') || '';
+const isSubdomainAccess = useSubdomains() && parseSubdomain(hostname) !== null;
+// Use subdomain URL if subdomain mode is enabled, otherwise use path-based URL
 const canonicalUrl = useSubdomains() 
-  ? new URL(getCitySubdomainURL(citySlug, stateAbbr.toLowerCase(), stateNameSlug))
+  ? new URL(getCitySubdomainURL(citySlug, stateAbbr.toLowerCase()))
   : new URL(`/${stateAbbr.toLowerCase()}/${citySlug}/`, SITE_URL);
 
 // Enhanced structured data with city-specific information
@@ -468,18 +470,11 @@ const howToSchema = {
   </section>
 
   <!-- Breadcrumbs with Schema -->
-  {(() => {
-    const stateBreadcrumbUrl = useSubdomains() 
-      ? getStateSubdomainURL(stateNameSlug).replace(/^https?:\/\/[^/]+/, '') || '/'
-      : `/${stateAbbr.toLowerCase()}/`;
-    return (
-      <Breadcrumbs items={[
-        { label: 'Home', href: '/' },
-        { label: stateName, href: stateBreadcrumbUrl },
-        { label: cityName }
-      ]} />
-    );
-  })()}
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: stateName, href: `/${stateAbbr.toLowerCase()}/` },
+    { label: cityName }
+  ]} />
 
   <!-- Main Content -->
   <div class="container mx-auto px-4 py-8">

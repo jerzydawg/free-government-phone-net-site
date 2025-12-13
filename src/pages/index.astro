@@ -7,64 +7,24 @@ import FeaturesSection from '../components/sections/FeaturesSection.astro';
 import StatesSection from '../components/sections/StatesSection.astro';
 import CitiesSection from '../components/sections/CitiesSection.astro';
 import CTASection from '../components/sections/CTASection.astro';
-import { getSiteConfig, getDesignDNA, getSiteName, getKeyword, getDomain, getSiteURL, getKeywordId, useSubdomains, parseSubdomain, parseStateSubdomain } from '../lib/site-config';
+import { getSiteConfig, getDesignDNA, getSiteName, getKeyword, getDomain, getSiteURL, getKeywordId, useSubdomains, parseSubdomain } from '../lib/site-config';
 import { generateCSSVariables, getGoogleFontsURL } from '../lib/design-dna';
 import { getContentVariations } from '../lib/city-content-variations';
 import { loadKeywordVariations } from '../lib/variations/shared/keyword-loader';
 
 export const prerender = false;
 
-// Check if this is a subdomain request (for city or state pages)
-// For new sites, subdomains will be used from the start
+// Check if this is a subdomain request (for state pages only)
+// NEW: Subdomains are state-only (e.g., kentucky.domain.com)
+// City pages are accessed via .php files under state subdomains
 const hostname = Astro.request.headers.get('host') || '';
 const subdomainInfo = useSubdomains() ? parseSubdomain(hostname) : null;
-const stateSubdomainInfo = useSubdomains() ? parseStateSubdomain(hostname) : null;
-const subdomainPart = hostname.split('.')[0];
-const isStateAbbrSubdomain = subdomainPart.length === 2 && /^[a-z]{2}$/.test(subdomainPart);
 
-// If subdomain detected AND path is root (/), use Astro.rewrite() to render the city/state page
-// This keeps the clean subdomain URL (wayne-nj.domain.com/ or oregon.domain.com/) while rendering the full page content
-// IMPORTANT: Only handle root path here - let [...all].astro handle other paths like {city}-{state}.php
-const urlPath = Astro.url.pathname;
-const isRootPath = urlPath === '/' || urlPath === '';
-
-if (useSubdomains() && isRootPath && (subdomainInfo || isStateAbbrSubdomain || stateSubdomainInfo)) {
-  if (subdomainInfo) {
-    // City subdomain (legacy): wayne-nj.domain.com/ -> rewrite to /nj/wayne/
-    const rewritePath = `/${subdomainInfo.state}/${subdomainInfo.city}/`;
-    return Astro.rewrite(rewritePath);
-  } else if (stateSubdomainInfo) {
-    // State name subdomain: oregon.domain.com/ -> rewrite to /or/
-    // Need to look up state abbreviation from state name slug
-    try {
-      const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
-      const supabaseKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
-      
-      if (supabaseUrl && supabaseKey) {
-        const { createClient } = await import('../lib/supabase');
-        const supabase = createClient(supabaseUrl, supabaseKey);
-        const { slugToStateName } = await import('../lib/slug-utils.js');
-        
-        const stateName = slugToStateName(stateSubdomainInfo.stateSlug);
-        const { data: stateData } = await supabase
-          .from('states')
-          .select('abbreviation')
-          .ilike('name', stateName)
-          .maybeSingle();
-        
-        if (stateData) {
-          const rewritePath = `/${stateData.abbreviation.toLowerCase()}/`;
-          return Astro.rewrite(rewritePath);
-        }
-      }
-    } catch (error) {
-      console.error('Error looking up state for subdomain:', error);
-    }
-  } else if (isStateAbbrSubdomain) {
-    // State abbreviation subdomain (legacy): nj.domain.com/ -> rewrite to /nj/
-    const rewritePath = `/${subdomainPart}/`;
-    return Astro.rewrite(rewritePath);
-  }
+// If state subdomain detected, rewrite to state page
+// State subdomain: kentucky.domain.com/ -> rewrite to /ky/
+if (useSubdomains() && subdomainInfo) {
+  const rewritePath = `/${subdomainInfo.stateAbbr.toLowerCase()}/`;
+  return Astro.rewrite(rewritePath);
 }
 
 // Get site configuration
