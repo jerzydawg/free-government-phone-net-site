@@ -6,7 +6,7 @@
  * Usage:
  * <TextLogo size="md" variant="gradient" />
  */
-import { getDesignDNA, getSiteName } from '../lib/site-config';
+import { getDesignDNA, getSiteName, getSiteURL } from '../lib/site-config';
 
 interface Props {
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
@@ -22,6 +22,7 @@ const {
 
 const designDNA = getDesignDNA();
 const siteName = getSiteName().toUpperCase();
+const siteURL = getSiteURL(); // Main domain URL for logo link
 
 // Size configurations
 const sizes = {
@@ -61,8 +62,8 @@ const variants = {
 const variantConfig = variants[variant];
 ---
 
-<a 
-  href="/" 
+<a
+  href={siteURL}
   class:list={[
     'no-underline font-black whitespace-nowrap',
     sizeConfig.text,

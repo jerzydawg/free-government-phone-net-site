@@ -3,13 +3,14 @@
  * Standard Navbar - Classic horizontal navigation
  * Full-width with logo left, nav center/right, CTA button
  */
-import { getDesignDNA, getSiteName, getKeyword, getDomain } from '../../lib/site-config';
+import { getDesignDNA, getSiteName, getKeyword, getDomain, getSiteURL } from '../../lib/site-config';
 import { getNavVariations } from '../../lib/city-content-variations';
 
 const designDNA = getDesignDNA();
 const siteName = getSiteName();
 const keyword = getKeyword();
 const domain = getDomain();
+const siteURL = getSiteURL();
 const navContent = getNavVariations(domain);
 ---
 
@@ -18,7 +19,7 @@ const navContent = getNavVariations(domain);
     <div class="flex items-center justify-between h-16">
       <!-- Logo -->
       <div class="flex items-center">
-        <a href="/" class="flex items-center">
+        <a href={siteURL} class="flex items-center">
           <div class="text-xl font-bold" style={`color: ${designDNA.colors.text};`}>{siteName}</div>
         </a>
       </div>

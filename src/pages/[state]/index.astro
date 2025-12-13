@@ -343,7 +343,7 @@ if (!seoTitle || !seoTitle.includes(stateData.name)) {
             <!-- View All Cities CTA -->
             <div class="text-center mt-8">
               <a 
-                href={`/${stateData.abbreviation.toLowerCase()}/all/`}
+                href="/all"
                 style={`background: ${designDNA.colors.primary};`} class="inline-flex items-center justify-center px-6 py-3 text-white font-semibold rounded-lg transition-colors text-center" onmouseover={`this.style.background='${designDNA.colors.secondary}';`} onmouseout={`this.style.background='${designDNA.colors.primary}';`}
               >
                 View All Cities in {stateData.name}

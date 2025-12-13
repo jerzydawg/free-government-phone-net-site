@@ -1990,7 +1990,7 @@ export interface NavVariations {
 }
 
 // Navigation item label variations - synonyms for each page
-const NAV_HOME_LABELS = ['Home', 'Main', 'Start', 'Homepage', 'Welcome', 'Begin', 'Front Page'];
+const NAV_HOME_LABELS = ['Home', 'Main', 'Start', 'Homepage', 'Welcome', 'Front Page'];
 const NAV_PROGRAMS_LABELS = ['View Programs', 'Programs', 'Our Programs', 'Available Programs', 'Phone Programs', 'Services', 'Offerings', 'Options'];
 const NAV_ELIGIBILITY_LABELS = ['Eligibility', 'Check Eligibility', 'Qualify', 'Am I Eligible?', 'Requirements', 'Who Qualifies', 'Qualification', 'See If You Qualify'];
 const NAV_PROVIDERS_LABELS = ['Providers', 'Phone Providers', 'Carriers', 'Service Providers', 'Companies', 'Partners', 'Networks', 'Wireless Carriers'];
@@ -2001,11 +2001,11 @@ const NAV_CONTACT_LABELS = ['Contact', 'Contact Us', 'Get in Touch', 'Reach Us',
 const NAV_CTA_VARIATIONS = [
   'Get Free Phone', 'Apply Now', 'Start Application', 'Get Started', 'Check Eligibility',
   'Apply Free', 'Get Your Phone', 'Claim Phone', 'Free Phone', 'Apply Today',
-  'Start Free', 'Get Phone Now', 'Begin Application', 'Qualify Now', 'Apply Here',
+  'Start Free', 'Get Phone Now', 'Qualify Now', 'Apply Here',
   'Free Service', 'Get Connected', 'Start Now', 'Apply Online', 'Get Yours',
   'Claim Now', 'Free Apply', 'Phone Application', 'Get Free Service', 'Apply Instantly',
   'Start Today', 'Get Phone', 'Free Device', 'Claim Free Phone', 'Apply for Free',
-  'Begin Now', 'Get It Free', 'Start Application', 'Qualify Today', 'Get Free',
+  'Get It Free', 'Start Application', 'Qualify Today', 'Get Free',
   'Apply Quickly', 'Free Phone Now', 'Get Started Free', 'Claim Device', 'Apply Fast',
   'Start Applying', 'Get My Phone', 'Free Enrollment', 'Claim Service', 'Apply Simple',
   'Get Enrolled', 'Free Signup', 'Claim Your Phone', 'Apply Quick', 'Get Service',

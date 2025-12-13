@@ -1386,43 +1386,31 @@ const EMERGENCY_BROADBAND_H1S = [
 // ============================================================================
 
 const CITY_H1S = [
-  // Keyword-first variations - "Free Government Phone" comes FIRST for optimal SEO
+  // All variations include state for SEO consistency
   "Free Government Phone in {city}, {state}",
   "Free Government Phone {city}, {state}",
-  "Free Government Phone in {city}",
-  "Free Government Phone {city}",
   "Free Government Phone in {city}, {state} | Apply Now",
-  "Free Government Phone in {city} | Apply Today",
+  "Free Government Phone in {city}, {state} | Apply Today",
   "Free Government Phone in {city}, {state} | Get Started",
-  "Free Government Phone in {city} | Get Started",
   "Free Government Phone {city}, {state} | Apply",
-  "Free Government Phone {city} | Apply",
   "Free Government Phone Benefits in {city}, {state}",
-  "Free Government Phone Benefits {city}",
   "Free Government Phone Service in {city}, {state}",
-  "Free Government Phone Service {city}",
   "Free Government Phone Program in {city}, {state}",
-  "Free Government Phone Program {city}",
   "Free Government Phone Assistance in {city}, {state}",
-  "Free Government Phone Assistance {city}",
   "Free Government Phone for {city}, {state} Residents",
-  "Free Government Phone for {city} Residents",
   "Free Government Phone {city}, {state} Residents",
   "Free Government Phone in {city}, {state} | Check Eligibility",
-  "Free Government Phone in {city} | Check Eligibility",
-  "Free Government Phone Benefits in {city} | Apply",
+  "Free Government Phone Benefits in {city}, {state} | Apply",
   "Free Government Phone Service {city}, {state}",
   "Free Government Phone Enrollment in {city}, {state}",
-  "Free Government Phone Enrollment {city}",
   "Free Government Phone Application {city}, {state}",
-  "Free Government Phone Application {city}",
   "Free Government Phone in {city}, {state} | Quick Apply",
-  "Free Government Phone in {city} | Quick Apply",
   "Free Government Phone {city}, {state} | Get Benefits",
-  "Free Government Phone {city} | Get Benefits",
-  "Free Government Phone Benefits Paducah, Kentucky | 2025", // Example matches current format
-  "Free Government Phone Harrisburg Pennsylvania | Apply",
-  "Free Government Phone Fontana California | 2025 | Check Now",
+  "Free Government Phone {city}, {state} | 2025",
+  "Free Government Phone {city}, {state} | Check Now",
+  "Free Government Phone in {city}, {state} | Free Service",
+  "Free Government Phone {city}, {state} | No Cost",
+  "Free Government Phone in {city}, {state} | Qualify Now",
 ];
 
 // ============================================================================

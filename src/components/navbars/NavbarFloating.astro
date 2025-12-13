@@ -3,11 +3,12 @@
  * Floating Navbar - Detached from top with rounded corners
  * Modern, premium look with shadow and backdrop blur
  */
-import { getDesignDNA } from '../../lib/site-config';
+import { getDesignDNA, getSiteURL } from '../../lib/site-config';
 import TextLogo from '../TextLogo.astro';
 import { getEligibilityNavText, getGetStartedCTAText } from '../../lib/microcopy-variations';
 
 const designDNA = getDesignDNA();
+const siteURL = getSiteURL();
 ---
 
 <div class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-5xl px-4">
@@ -19,7 +20,7 @@ const designDNA = getDesignDNA();
 
         <!-- Navigation -->
         <div class="hidden md:flex items-center space-x-6">
-          <a href="/" class="hover: font-medium transition-colors" style={`color: ${designDNA.colors.text};`}>Home</a>
+          <a href={siteURL} class="hover: font-medium transition-colors" style={`color: ${designDNA.colors.text};`}>Home</a>
           <a href="/eligibility" class="hover: font-medium transition-colors" style={`color: ${designDNA.colors.text};`}>{getEligibilityNavText(domain)}</a>
           <a href="/providers" class="hover: font-medium transition-colors" style={`color: ${designDNA.colors.text};`}>Providers</a>
           <a href="/faq" class="hover: font-medium transition-colors" style={`color: ${designDNA.colors.text};`}>FAQ</a>

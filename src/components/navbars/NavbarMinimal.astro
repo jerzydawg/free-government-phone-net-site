@@ -3,11 +3,12 @@
  * Minimal Navbar - Clean, simple navigation
  * Logo left, minimal links, single CTA
  */
-import { getDesignDNA } from '../../lib/site-config';
+import { getDesignDNA, getSiteURL } from '../../lib/site-config';
 import TextLogo from '../TextLogo.astro';
 import { getEligibilityNavText, getGetStartedCTAText } from '../../lib/microcopy-variations';
 
 const designDNA = getDesignDNA();
+const siteURL = getSiteURL();
 ---
 
 <nav class="bg-white/95 backdrop-blur-sm sticky top-0 z-40 border-b border-gray-100">
