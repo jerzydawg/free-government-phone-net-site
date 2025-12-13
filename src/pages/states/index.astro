@@ -157,4 +157,79 @@ const faqJsonLd = {
 
   <main>
     <!-- Breadcrumb Navigation -->
-    <nav class="bg-gray-50 border
+    <nav class="bg-gray-50 border-b border-gray-200 py-3">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ol class="flex items-center space-x-2 text-sm">
+          <li><a href={siteURL} class="text-gray-600 hover:text-blue-600">Home</a></li>
+          <li><span class="text-gray-400">/</span></li>
+          <li><span class="text-gray-900 font-medium">States</span></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">{keyword} Programs by State</h1>
+        <p class="text-xl text-blue-100 max-w-3xl mx-auto">
+          Find free government phone programs available in your state. Browse all 50 states to discover local providers, eligibility requirements, and available benefits.
+        </p>
+      </div>
+    </section>
+
+    <!-- States Grid -->
+    <section class="py-12 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Browse All 50 States</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          {states.map((state) => (
+            <a
+              href={`https://${state.code}.${domain}/`}
+              class="block p-4 bg-gray-50 rounded-lg hover:bg-blue-50 hover:shadow-md transition-all border border-gray-200 hover:border-blue-300"
+            >
+              <h3 class="font-semibold text-gray-900 mb-1">{state.name}</h3>
+              <p class="text-sm text-gray-600">{state.providers} providers</p>
+              <p class="text-xs text-gray-500">{state.participants} enrolled</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-12 bg-blue-600 text-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl font-bold mb-4">Ready to Get Your Free Phone?</h2>
+        <p class="text-xl text-blue-100 mb-8">Check your eligibility in just 2 minutes. No cost, no obligation.</p>
+        <a href={`${siteURL}/apply`} class="inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-lg hover:bg-blue-50 transition-colors">
+          Check Your Eligibility
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-12 bg-gray-50">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Frequently Asked Questions</h2>
+        <div class="space-y-6">
+          <div class="bg-white rounded-lg p-6 shadow-sm">
+            <h3 class="font-semibold text-gray-900 mb-2">Which states offer the best Free Government Phone programs?</h3>
+            <p class="text-gray-600">Every state participates in federal programs, but California, Texas, Florida, and New York have the most provider options. Rural states often have specialized carriers that focus on coverage in remote areas.</p>
+          </div>
+          <div class="bg-white rounded-lg p-6 shadow-sm">
+            <h3 class="font-semibold text-gray-900 mb-2">Are Free Government Phone requirements the same in every state?</h3>
+            <p class="text-gray-600">Federal eligibility rules apply nationwide, but some states add their own qualifying programs. For example, certain states include additional state assistance programs as qualifying criteria beyond the standard federal list.</p>
+          </div>
+          <div class="bg-white rounded-lg p-6 shadow-sm">
+            <h3 class="font-semibold text-gray-900 mb-2">Can I keep my Free Government Phone if I move to another state?</h3>
+            <p class="text-gray-600">Yes, your service typically transfers when you move. Contact your provider to update your address and ensure service coverage in your new state.</p>
+          </div>
+          <div class="bg-white rounded-lg p-6 shadow-sm">
+            <h3 class="font-semibold text-gray-900 mb-2">Do Free Government Phone programs work in remote areas?</h3>
+            <p class="text-gray-600">Coverage varies by provider and location. Rural areas often have fewer carrier options but specialized providers focus on serving remote communities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
